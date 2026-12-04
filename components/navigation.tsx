@@ -21,7 +21,6 @@ export function Navigation() {
 
   const navLinks = [
     { name: "About", id: "about" },
-    { name: "Projects", id: "work" },
     { name: "Skills", id: "stack" },
     { name: "Experience", id: "experience" },
     { name: "Contact", id: "contact" },

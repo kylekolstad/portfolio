@@ -25,28 +25,28 @@ export function AboutSection() {
       label: "/root-cause",
       title: "Turn Ambiguity Into Systems",
       description:
-        "I take unclear operational problems, find the system constraints behind them, and turn them into software people can trust in production.",
+        "I translate complex business requirements and operational challenges into practical, maintainable software solutions.",
     },
     {
       icon: Lightbulb,
       label: "/creative-systems",
       title: "Reduce Manual Work",
       description:
-        "I look for the leverage point: the workflow, data handoff, or repeated task where automation can save time and prevent avoidable errors.",
+        "I connect enterprise systems and automate repetitive workflows to improve efficiency, data consistency, and operational accuracy.",
     },
     {
       icon: Code2,
       label: "/production-ready",
       title: "Build for Reliability",
       description:
-        "I build services and pipelines with monitoring, logging, and error recovery so failures are easier to catch, diagnose, and recover from.",
+        "I design secure services with monitoring, validation, error recovery, and automated deployments to support long-term production operations.",
     },
     {
       icon: Puzzle,
       label: "/operational-impact",
       title: "Design for Scale",
       description:
-        "My work has supported high-volume secure data exchange across a 500+ enterprise ecosystem and reduced dependency on 50+ systems.",
+        "I design adaptable architectures that promote service reuse, support interoperability, and accommodate changing requirements without unnecessary complexity.",
     },
   ];
 
@@ -100,10 +100,9 @@ export function AboutSection() {
                 variants={copyReveal}
                 className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               >
-                I build backend systems and automation that solve operational
-                problems: cleaner data movement, fewer manual steps, stronger
-                reliability, and services that are easier to support after
-                launch.
+                I build software that connects business requirements with reliable
+                technical solutions, from backend services and enterprise
+                integrations to secure infrastructure and automated delivery.
               </motion.p>
             </div>
           </motion.div>

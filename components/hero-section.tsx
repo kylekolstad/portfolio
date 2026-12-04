@@ -24,8 +24,8 @@ export function HeroSection() {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const scrollToWork = () => {
-    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToExperience = () => {
+    document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -100,9 +100,10 @@ export function HeroSection() {
               variants={copyReveal}
               className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg"
             >
-              Software engineer with 6+ years of experience turning complex
-              system problems into production services, automation, and data
-              flows that reduce manual work and improve reliability.
+              Software engineer with 6+ years of professional experience designing,
+              building, and operating enterprise applications, backend systems,
+              and cloud-native platforms. I connect complex systems and automate
+              business processes to deliver reliable production solutions.
             </motion.p>
 
             <motion.div
@@ -110,13 +111,13 @@ export function HeroSection() {
               className="flex flex-wrap gap-4"
             >
               <motion.button
-                onClick={scrollToWork}
+                onClick={scrollToExperience}
                 whileHover={{ y: -3, scale: 1.01 }}
                 whileTap={{ y: -1, scale: 0.99 }}
                 transition={smoothSpring}
                 className="w-full sm:w-auto justify-center px-6 py-3 bg-[var(--accent-indigo)] text-white rounded-lg font-medium flex items-center gap-2 shadow-lg shadow-[var(--glow-indigo)]"
               >
-                View Work
+                View Experience
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
 
@@ -147,12 +148,13 @@ export function HeroSection() {
                     "name: Kyle Kolstad",
                     "role: Software Engineer",
                     "experience: 6+ years",
-                    "focus: Backend Systems, APIs, Enterprise Integrations, Applied AI",
+                    "focus: Backend Systems, Enterprise Integration, Cloud-Native Architecture",
                   ],
                   1: [
                     "{",
                     '  "stack": [',
-                    '    "Java", "Python", "SQL", "Spring Boot", "Docker"',
+                    '    "Java", "Spring Boot", "PostgreSQL", "Redis",',
+                    '    "Kubernetes", "Argo CD", "Workday"',
                     "  ]",
                     "}",
                   ],

@@ -1,7 +1,6 @@
 import { Navigation } from '@/components/navigation'
 import { HeroSection } from '@/components/hero-section'
 import { AboutSection } from '@/components/about-section'
-import { ProjectsSection } from '@/components/projects-section'
 import { TechStackSection } from '@/components/skills-section'
 import { ExperienceSection } from '@/components/experience-section'
 import { ContactSection } from '@/components/contact-section'
@@ -18,7 +17,7 @@ export default function Page() {
         <main>
           <HeroSection />
           <AboutSection />
-          <ProjectsSection />
+          {/* Featured Work is temporarily hidden while case studies are prepared. */}
           <TechStackSection />
           <ExperienceSection />
           <ContactSection />

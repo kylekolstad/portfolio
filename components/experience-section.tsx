@@ -40,17 +40,34 @@ export function ExperienceSection() {
   const experiences = [
     {
       date: "2024 - Present",
-      title: "Backend Engineer",
-      subTitle: "Integration & Automation",
+      title: "Integration Developer",
+      subTitle: "Software Engineering & Enterprise Systems",
       org: "St. Norbert College",
       orgUrl: "https://www.snc.edu",
       bullets: [
-        "Delivered 25 integrations within a 500+ enterprise ecosystem, enabling secure, high-volume data exchange across enterprise platforms.",
-        "Engineered Java-based integration services for complex workflows, supporting scalable production automation and reliable system interoperability.",
-        "Architected scalable Spring Boot REST APIs that centralized institutional data into a single source of truth, reducing dependency on 50+ systems and supporting high-volume, secure data processing.",
-        "Implemented fault-tolerant automation pipelines with monitoring, logging, and error recovery, improving system reliability and reducing operational failures across enterprise integrations.",
+        "Architected and developed a centralized enterprise API platform using Java 21, Spring Boot, PostgreSQL, and Redis, standardizing secure data access and promoting service reuse across enterprise applications.",
+        "Established cloud-native infrastructure using RKE2 Kubernetes and Argo CD, enabling environment isolation, declarative deployments, and automated application lifecycle management.",
+        "Engineered CI/CD pipelines integrating automated testing, container builds, vulnerability scanning, and deployment validation to streamline software delivery.",
+        "Delivered 25+ integrations within a 500+ integration ecosystem, automating business-critical workflows across HR, payroll, finance, benefits, and academic operations.",
+        "Developed Workday integrations using Studio, EIBs, Core Connectors, REST/SOAP services, and XML/XSLT transformations.",
+        "Secured application services through authentication, authorization, security auditing, and centralized secrets management while administering Workday enterprise security.",
+        "Strengthened production reliability through integration monitoring, data validation, error handling, and recovery mechanisms.",
       ],
-      tags: ["Java", "Spring Boot", "Backend Services", "System Automation"],
+      tags: ["Java", "Spring Boot", "Kubernetes", "Argo CD", "Workday", "Constituo", "PostgreSQL", "Redis", "Okta"],
+      domains: ["Human Resources", "Payroll", "Finance", "Benefits", "Student Information Systems", "Academic Operations", "Institutional Technology Services"],
+    },
+    {
+      date: "Founded 2023",
+      title: "Founder & Software Engineer",
+      subTitle: "Entrepreneurship & Independent Development",
+      org: "KolsTEK",
+      bullets: [
+        "Founded a software agency focused on tailored websites and AI-integrated solutions for prospective small and medium-sized businesses.",
+        "Managed lead generation, market research, personalized cold email outreach, and automated drip campaigns independently.",
+        "Audited prospective clients' websites for usability, search visibility, performance, and conversion opportunities; created tailored redesign concepts in Figma.",
+        "Produced personalized video analyses to explain technical findings, design recommendations, and potential business improvements to prospective clients.",
+      ],
+      tags: ["Figma", "Website Audits", "Marketing Automation", "SEO", "Business Development"],
     },
     {
       date: "2020 - 2023",
@@ -59,20 +76,20 @@ export function ExperienceSection() {
       org: "Envano",
       orgUrl: "https://www.envano.com",
       bullets: [
-        "Developed custom web applications and backend APIs for high-traffic digital platforms, supporting e-commerce and multi-location businesses with scalable and performant solutions.",
-        "Optimized backend services integrating external APIs, CMS platforms, and commerce systems, improving performance, responsiveness, and system scalability.",
-        "Created a reusable component library and website framework that reduced typical project staffing from 3 developers to 1, significantly accelerating delivery and improving engineering efficiency.",
+        "Created a reusable website framework and component library that reduced typical project staffing requirements from three developers to one, accelerating delivery and improving engineering efficiency.",
+        "Built custom full-stack applications and backend APIs for e-commerce platforms and multi-location businesses, incorporating third-party services, content management systems, and commerce platforms.",
+        "Optimized application architecture and backend services to improve performance, maintainability, and scalability.",
       ],
       tags: ["Node.js", "TypeScript", "React", "Backend Services", "CMS"],
     },
     {
       date: "2020",
       title: "Software Engineer",
-      subTitle: "Backend",
+      subTitle: "Backend | Contract via Revature",
       org: "Cognizant",
       orgUrl: "https://www.cognizant.com",
       bullets: [
-        "Selected for enterprise consulting engagement following technical training, completing onboarding and deployment readiness for a confidential client initiative.",
+        "Selected for an enterprise consulting engagement with Cognizant, completing client onboarding and technical deployment readiness.",
       ],
       tags: ["Java", "Backend Development", "Enterprise Consulting"],
     },
@@ -83,8 +100,8 @@ export function ExperienceSection() {
       org: "Revature",
       orgUrl: "https://www.revature.com",
       bullets: [
-        "Built collaborative full-stack applications in an accelerated software engineering environment focused on enterprise development practices and client delivery readiness.",
-        "Produced internal projects using Java, Spring Framework, Angular, Node.js, JavaScript, HTML, and CSS, delivering production-style solutions in agile team environments.",
+        "Collaborated within agile engineering teams to design and deliver full-stack applications using Java, Spring Framework, Angular, Node.js, and JavaScript.",
+        "Applied enterprise software development practices through team-based projects focused on application architecture and client delivery readiness.",
       ],
       tags: ["Java", "Spring Framework", "Angular", "Node.js", "Agile"],
     },
@@ -144,10 +161,11 @@ export function ExperienceSection() {
               variants={copyReveal}
               className="text-muted-foreground text-lg"
             >
-              Production work with measurable outcomes: 25 integrations
-              delivered, high-volume secure data exchange, dependency on 50+
-              systems reduced through a single source of truth, and reusable
-              frameworks that cut typical staffing from 3 developers to 1.
+              Professional experience spanning application development, enterprise
+              integrations, cloud-native architecture, security, and automation.
+              My work includes 25+ integrations delivered within a 500+ integration
+              ecosystem and a reusable framework that reduced typical project
+              staffing from three developers to one.
             </motion.p>
 
             <motion.a
@@ -196,6 +214,7 @@ export function ExperienceSection() {
                     bullets={exp.bullets}
                     tags={exp.tags}
                     subTitle={exp.subTitle}
+                    domains={exp.domains}
                   />
                 </motion.div>
               ))}

@@ -80,10 +80,10 @@ export function ContactSection() {
             variants={copyReveal}
             className="text-base sm:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto"
           >
-            I'm currently available for backend engineering roles, consulting
-            projects, and technical advisory work. If you're building something
-            interesting and need help with APIs, cloud infrastructure, or
-            integrations, let's talk.
+            I'm interested in software engineering opportunities involving backend
+            systems, enterprise integrations, cloud-native architecture, and
+            complex technical challenges. If you're building something meaningful,
+            I'd welcome the opportunity to connect.
           </motion.p>
 
           <motion.div
@@ -147,8 +147,8 @@ export function ContactSection() {
               outputs={{
                 0: [
                   "location: Green Bay, WI",
-                  "status: Available for backend engineering roles",
-                  "focus: Backend Systems, APIs, Enterprise Integrations, Applied AI",
+                  "status: Open to new opportunities",
+                  "focus: Software Engineering, Enterprise Integration, Architecture",
                 ],
               }}
               typingSpeed={18}

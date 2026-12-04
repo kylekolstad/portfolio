@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Briefcase, FileDown, Globe, Lock, Terminal } from "lucide-react";
+import { Briefcase, FileDown, Globe, Lock, Terminal, Boxes, Workflow, ShieldCheck } from "lucide-react";
 import type { ComponentType } from "react";
 import { useState } from "react";
 import {
@@ -9,23 +9,17 @@ import {
   DockerIcon,
   GitHubActionsIcon,
   GitIcon,
-  GoogleCloudIcon,
-  HuggingFaceIcon,
   JavaIcon,
-  LangChainIcon,
   LinuxIcon,
   NextJsIcon,
   NodeJsIcon,
-  OpenAiIcon,
   PostgreSqlIcon,
   PostmanIcon,
   PythonIcon,
   ReactIcon,
   RedisIcon,
   SpringBootIcon,
-  TailwindCssIcon,
   TypeScriptIcon,
-  ViteIcon,
   type BrandIconProps,
 } from "./icons/brand-icons";
 import { TypingCommand } from "./ui/typing-command";
@@ -54,11 +48,13 @@ export function TechStackSection() {
 
   const stackConfig = {
     languages: ["Java", "Python", "SQL", "JavaScript", "TypeScript"],
-    backend: ["Spring Boot", "REST APIs", "OAuth2/JWT", "Node.js"],
-    cloud_devops: ["AWS", "Docker", "CI/CD", "Linux", "Git"],
-    data: ["PostgreSQL", "ETL", "Data Pipelines", "SQL"],
-    ai_engineering: ["LLMs", "RAG", "Vector Search", "Prompt Engineering"],
-    enterprise: ["Workday", "Workday Studio", "Constituo", "XML", "XSLT", "SFTP"],
+    backend: ["Spring Boot", "REST APIs", "SOAP", "Node.js"],
+    frontend: ["React", "Next.js", "Angular"],
+    data: ["PostgreSQL", "Oracle", "Redis", "ETL", "XML", "XSLT"],
+    cloud_native: ["Kubernetes", "RKE2", "Argo CD", "Helm", "Kustomize", "GitOps"],
+    infrastructure_devops: ["RHEL", "Docker", "GitHub Actions", "GHCR", "CI/CD", "Git"],
+    security: ["Okta", "OAuth 2.0", "JWT", "RBAC", "Bitwarden"],
+    enterprise: ["Workday", "Workday Studio", "EIBs", "Core Connectors", "Constituo", "Banner", "SFTP"],
   };
 
   const row1: Array<{ name: string; icon: SliderIcon; color: string }> = [
@@ -67,7 +63,7 @@ export function TechStackSection() {
     { name: "PostgreSQL", icon: PostgreSqlIcon, color: "text-[#4169E1]" },
     { name: "React", icon: ReactIcon, color: "text-[#61DAFB]" },
     { name: "TypeScript", icon: TypeScriptIcon, color: "text-[#3178C6]" },
-    { name: "Tailwind CSS", icon: TailwindCssIcon, color: "text-[#06B6D4]" },
+    { name: "Kubernetes", icon: Boxes, color: "text-[#326CE5]" },
     { name: "Docker", icon: DockerIcon, color: "text-[#2496ED]" },
     { name: "Git", icon: GitIcon, color: "text-[#F05032]" },
     { name: "Postman", icon: PostmanIcon, color: "text-[#FF6C37]" },
@@ -76,27 +72,23 @@ export function TechStackSection() {
 
   const row2: Array<{ name: string; icon: SliderIcon; color: string }> = [
     { name: "Node.js", icon: NodeJsIcon, color: "text-[#5FA04E]" },
-    { name: "Vite", icon: ViteIcon, color: "text-[#646CFF]" },
+    { name: "Argo CD", icon: Workflow, color: "text-[#EF7B4D]" },
     { name: "Next.js", icon: NextJsIcon, color: "text-[#000000]" },
     {
-      name: "GitHub",
+      name: "GitHub Actions",
       icon: GitHubActionsIcon,
       color: "text-[#000000] dark:text-[#FFFFFF]",
     },
     { name: "AWS", icon: AwsIcon, color: "text-[#FF9900]" },
-    { name: "GCP", icon: GoogleCloudIcon, color: "text-[#4285F4]" },
-    {
-      name: "OpenAI",
-      icon: OpenAiIcon,
-      color: "text-[#000000] dark:text-[#FFFFFF]",
-    },
-    { name: "LangChain", icon: LangChainIcon, color: "text-[#1C3C3C]" },
-    { name: "Hugging Face", icon: HuggingFaceIcon, color: "" },
+    { name: "RKE2", icon: Boxes, color: "text-[#326CE5]" },
+    { name: "GitOps", icon: Workflow, color: "text-[var(--accent-indigo)]" },
+    { name: "Workday Studio", icon: Briefcase, color: "text-[#0875BE]" },
+    { name: "Okta", icon: ShieldCheck, color: "text-[#007DC1]" },
     { name: "Redis", icon: RedisIcon, color: "" },
     { name: "Python", icon: PythonIcon, color: "text-[#3776AB]" },
-    { name: "OAuth", icon: Lock, color: "text-muted-foreground" },
+    { name: "OAuth 2.0", icon: Lock, color: "text-muted-foreground" },
     { name: "SFTP", icon: FileDown, color: "text-muted-foreground" },
-    { name: "Enterprise", icon: Briefcase, color: "text-[#0875BE]" },
+    { name: "Workday", icon: Briefcase, color: "text-[#0875BE]" },
   ];
 
   const syntax = {
@@ -240,10 +232,9 @@ export function TechStackSection() {
               variants={copyReveal}
               className="text-muted-foreground text-base sm:text-lg max-w-2xl"
             >
-              Tools I use to build reliable backend systems, integrations,
-              automation pipelines, and AI-enabled applications, with an
-              emphasis on production readiness, secure data flow, and
-              maintainable architecture.
+              Tools and platforms I use across application development, enterprise
+              integration, data engineering, cloud-native infrastructure, and
+              security, with an emphasis on reliable production systems.
             </motion.p>
           </motion.div>
 

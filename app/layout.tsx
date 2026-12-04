@@ -16,15 +16,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Kyle Kolstad | Software Engineer | AI Engineering',
+    default: 'Kyle Kolstad | Software Engineer',
     template: '%s | Kyle Kolstad',
   },
   description:
-    'Software engineer with 6+ years of experience building backend systems, APIs, integrations, automation, and applied AI Engineering workflows.',
+    'Software engineer specializing in backend systems, enterprise integrations, cloud-native architecture, and automation.',
   openGraph: {
-    title: 'Kyle Kolstad | Software Engineer | AI Engineering',
+    title: 'Kyle Kolstad | Software Engineer',
     description:
-      'Building production-ready AI and backend systems around LLM applications, RAG workflows, automation, and reliable data movement.',
+      'Designing and building reliable software, enterprise integrations, and cloud-native systems.',
     url: siteUrl,
     siteName: 'Kyle Kolstad Portfolio',
     locale: 'en_US',

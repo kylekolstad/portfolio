@@ -10,6 +10,7 @@ type ExperienceProps = {
   orgUrl?: string;
   bullets?: string[];
   tags?: string[];
+  domains?: string[];
 };
 
 export function Experience({
@@ -20,6 +21,7 @@ export function Experience({
   orgUrl,
   bullets,
   tags,
+  domains,
 }: ExperienceProps) {
   return (
     <>
@@ -35,12 +37,16 @@ export function Experience({
             </span>
             <span className="text-[var(--accent-green)] sm:ml-2 text-sm sm:text-base">
               @{" "}
-              <LinkPreview
-                url={orgUrl ?? ""}
-                className="font-bold !text-[var(--accent-green)]"
-              >
-                {org}
-              </LinkPreview>
+              {orgUrl ? (
+                <LinkPreview
+                  url={orgUrl}
+                  className="font-bold !text-[var(--accent-green)]"
+                >
+                  {org}
+                </LinkPreview>
+              ) : (
+                <span className="font-bold">{org}</span>
+              )}
             </span>
             {subTitle && (
               <>
@@ -66,6 +72,19 @@ export function Experience({
               </li>
             ))}
           </ul>
+
+          {domains && domains.length > 0 && (
+            <div className="mb-4">
+              <p className="mb-2 text-xs font-medium text-foreground">Business Domains Supported</p>
+              <div className="flex flex-wrap gap-2">
+                {domains.map((domain) => (
+                  <span key={domain} className="text-[11px] px-2 py-0.5 bg-accent/50 border border-border/50 rounded text-muted-foreground">
+                    {domain}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-2">
             {tags?.map((tag) => (
