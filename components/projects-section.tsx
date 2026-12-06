@@ -84,7 +84,7 @@ export function ProjectsSection() {
   ];
 
   return (
-    <section id="work" className="py-24 sm:py-32 px-4 sm:px-6 overflow-x-clip">
+    <section id="work" className="py-24 sm:py-32 px-4 sm:px-6 bg-accent/20 dark:bg-accent/10 overflow-x-clip">
       <div className="max-w-7xl mx-auto w-full min-w-0">
         <motion.div
           viewport={sectionViewport}
