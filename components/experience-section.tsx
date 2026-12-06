@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Download, Terminal } from "lucide-react";
+import { FileText, Terminal } from "lucide-react";
 import { useState } from "react";
 import { TypingCommand } from "./ui/typing-command";
 import { Experience } from "./ui/experience";
@@ -45,13 +45,13 @@ export function ExperienceSection() {
       org: "St. Norbert College",
       orgUrl: "https://www.snc.edu",
       bullets: [
-        "Architected and developed a centralized enterprise API platform using Java 21, Spring Boot, PostgreSQL, and Redis, standardizing secure data access and promoting service reuse across enterprise applications.",
-        "Established cloud-native infrastructure using RKE2 Kubernetes and Argo CD, enabling environment isolation, declarative deployments, and automated application lifecycle management.",
-        "Engineered CI/CD pipelines integrating automated testing, container builds, vulnerability scanning, and deployment validation to streamline software delivery.",
+        "Proposed, architected, and developed a centralized enterprise API platform using Java 21, Spring Boot, PostgreSQL, and Redis, standardizing secure data access and promoting service reuse across enterprise applications.",
+        "Implemented cloud-native infrastructure using RKE2 Kubernetes and Argo CD, enabling environment isolation, declarative deployments, and automated application lifecycle management.",
+        "Established GitHub-based engineering workflows, including branch protection, pull requests, environment approvals, scheduled automation, and CI/CD pipelines with automated testing, vulnerability scanning, and deployment validation.",
         "Delivered 25+ integrations within a 500+ integration ecosystem, automating business-critical workflows across HR, payroll, finance, benefits, and academic operations.",
-        "Developed Workday integrations using Studio, EIBs, Core Connectors, REST/SOAP services, and XML/XSLT transformations.",
-        "Secured application services through authentication, authorization, security auditing, and centralized secrets management while administering Workday enterprise security.",
-        "Strengthened production reliability through integration monitoring, data validation, error handling, and recovery mechanisms.",
+        "Developed and maintained production Workday integrations using Studio, EIBs, Core Connectors, REST/SOAP web services, and XML/XSLT transformations.",
+        "Administered Workday enterprise security and secured application services through authentication, authorization, security auditing, and centralized secrets management.",
+        "Strengthened production reliability through integration monitoring, root-cause analysis, systematic debugging, data validation, error handling, and recovery mechanisms.",
       ],
       tags: ["Java", "Spring Boot", "Kubernetes", "Argo CD", "Workday", "Constituo", "PostgreSQL", "Redis", "Okta"],
       domains: ["Human Resources", "Payroll", "Finance", "Benefits", "Student Information Systems", "Academic Operations", "Institutional Technology Services"],
@@ -76,8 +76,9 @@ export function ExperienceSection() {
       org: "Envano",
       orgUrl: "https://www.envano.com",
       bullets: [
-        "Created a reusable website framework and component library that reduced typical project staffing requirements from three developers to one, accelerating delivery and improving engineering efficiency.",
-        "Built custom full-stack applications and backend APIs for e-commerce platforms and multi-location businesses, incorporating third-party services, content management systems, and commerce platforms.",
+        "Architected and developed a reusable website framework and component library that reduced typical project staffing requirements from three developers to one, accelerating delivery and improving engineering efficiency.",
+        "Built custom full-stack applications, responsive user interfaces, and backend APIs for e-commerce platforms and multi-location businesses.",
+        "Integrated third-party APIs, content management systems, and commerce platforms to support complex application requirements.",
         "Optimized application architecture and backend services to improve performance, maintainability, and scalability.",
       ],
       tags: ["Node.js", "TypeScript", "React", "Backend Services", "CMS"],
@@ -100,8 +101,9 @@ export function ExperienceSection() {
       org: "Revature",
       orgUrl: "https://www.revature.com",
       bullets: [
-        "Collaborated within agile engineering teams to design and deliver full-stack applications using Java, Spring Framework, Angular, Node.js, and JavaScript.",
-        "Applied enterprise software development practices through team-based projects focused on application architecture and client delivery readiness.",
+        "Led an agile product research and development training project as Scrum Master, designing business workflows, coordinating sprints, configuring data transformations, and developing test cases.",
+        "Developed a full-stack social networking application using Java, Spring MVC, Hibernate, and Angular, incorporating REST APIs, reactive components, AWS RDS, and S3.",
+        "Engineered an expense reimbursement application using Java, JDBC, Oracle, and JavaScript, implementing the DAO design pattern, asynchronous communication, and role-based approval workflows.",
       ],
       tags: ["Java", "Spring Framework", "Angular", "Node.js", "Agile"],
     },
@@ -178,7 +180,7 @@ export function ExperienceSection() {
               rel="noopener noreferrer"
               className="mt-5 w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 bg-[var(--accent-indigo)] text-white rounded-lg text-sm font-medium shadow-lg shadow-[var(--glow-indigo)]"
             >
-              <Download className="w-4 h-4" />
+              <FileText className="w-4 h-4" />
               View Resume
             </motion.a>
           </motion.div>

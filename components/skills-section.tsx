@@ -47,14 +47,31 @@ export function TechStackSection() {
   const [browserInView, setBrowserInView] = useState(false);
 
   const stackConfig = {
-    languages: ["Java", "Python", "SQL", "JavaScript", "TypeScript"],
-    backend: ["Spring Boot", "REST APIs", "SOAP", "Node.js"],
-    frontend: ["React", "Next.js", "Angular"],
-    data: ["PostgreSQL", "Oracle", "Redis", "ETL", "XML", "XSLT"],
-    cloud_native: ["Kubernetes", "RKE2", "Argo CD", "Helm", "Kustomize", "GitOps"],
-    infrastructure_devops: ["RHEL", "Docker", "GitHub Actions", "GHCR", "CI/CD", "Git"],
-    security: ["Okta", "OAuth 2.0", "JWT", "RBAC", "Bitwarden"],
-    enterprise: ["Workday", "Workday Studio", "EIBs", "Core Connectors", "Constituo", "Banner", "SFTP"],
+  languages: [
+      "Java", "Python", "SQL",
+      "JavaScript", "TypeScript"
+    ],
+    application: [
+      "Spring Boot", "React", "Next.js",
+      "Angular", "Node.js"
+    ],
+    data: [
+      "PostgreSQL", "Oracle", "Redis"
+    ],
+    integration: [
+      "REST", "SOAP", "XML", "XSLT", "SFTP"
+    ],
+    platform: [
+      "Kubernetes", "Docker", "Argo CD",
+      "GitHub Actions", "Linux", "AWS"
+    ],
+    security: [
+      "Okta", "OAuth 2.0", "JWT", "RBAC"
+    ],
+    enterprise: [
+      "Workday", "Workday Studio",
+      "Constituo", "Ellucian Banner"
+    ]
   };
 
   const row1: Array<{ name: string; icon: SliderIcon; color: string }> = [

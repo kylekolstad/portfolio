@@ -1,0 +1,17 @@
+/* Only case-study routes need the document to remain the sticky scroll container. */
+@media (min-width: 1024px) {
+  :global(html):has(.study),
+  :global(body):has(.study) {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .railPanel {
+    position: sticky;
+    top: 112px;
+    max-height: calc(100dvh - 132px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+}

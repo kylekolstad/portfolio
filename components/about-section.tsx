@@ -44,9 +44,9 @@ export function AboutSection() {
     {
       icon: Puzzle,
       label: "/operational-impact",
-      title: "Design for Scale",
+      title: "Design for Adaptability",
       description:
-        "I design adaptable architectures that promote service reuse, support interoperability, and accommodate changing requirements without unnecessary complexity.",
+        "I build architectures that promote service reuse, support interoperability, and accommodate evolving requirements while balancing scalability, complexity, and long-term maintenance costs.",
     },
   ];
 

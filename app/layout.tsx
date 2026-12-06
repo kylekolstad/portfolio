@@ -5,6 +5,8 @@ import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { ThemeProvider } from '@/components/theme-provider'
+import { Navigation } from '@/components/navigation'
+import { RouteScroll } from '@/components/route-scroll'
 
 const siteUrl = 'https://kylekolstad.com'
 
@@ -64,6 +66,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <RouteScroll />
+          <Navigation />
           {children}
           <Analytics />
           <SpeedInsights />

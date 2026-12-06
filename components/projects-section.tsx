@@ -1,14 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import styles from "./projects-section.module.css";
 import { motion } from "motion/react";
 import {
   ExternalLink,
-  Github,
   Database,
   Cloud,
   Lock,
   Server,
-  Cpu,
   Terminal,
   ArrowRight,
   Award,
@@ -16,7 +16,6 @@ import {
   Workflow,
   Network,
   SearchCheck,
-  FileJson,
 } from "lucide-react";
 import { useState } from "react";
 import { TypingCommand } from "./ui/typing-command";
@@ -36,119 +35,53 @@ import {
   terminalLabel,
 } from "@/lib/motion";
 
+const MotionLink = motion.create(Link);
+
 export function ProjectsSection() {
   const [commandStarted, setCommandStarted] = useState(false);
-  const githubUrl = "https://github.com/kylekolstad";
-  const contactHref = "#contact";
-
   const featuredProject = {
-    title: "Enterprise Knowledge Assistant",
-    status: "In Progress",
-    description:
-      "In-development RAG platform designed to make internal knowledge easier to search, verify, and reuse through source-grounded document Q&A.",
+    title: "Centralized Enterprise API Platform",
+    status: "Testing Phase",
+    description: "Architected and developed a shared backend platform to standardize secure enterprise data access and promote service reuse.",
     bullets: [
-      {
-        text: "Built to help users find answers inside documents without manually searching across disconnected files",
-        icon: ShieldCheck,
-      },
-      {
-        text: "Designing ingestion, embeddings, and secure query workflows for controlled knowledge access",
-        icon: SearchCheck,
-      },
-      {
-        text: "Aimed at improving answer trust by grounding responses in retrieved source material",
-        icon: Network,
-      },
+      { text: "Proposed and developed a centralized REST API platform", icon: Network },
+      { text: "Implemented authentication, authorization, and centralized secrets management", icon: ShieldCheck },
+      { text: "Designed reusable services for enterprise applications", icon: Server },
     ],
-    tags: [
-      "Python",
-      "Vector Search",
-      "RAG",
-      "Prompt Design",
-      "PostgreSQL",
-    ],
+    tags: ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "Okta"],
     metadata: [
-      { label: "Search", icon: Cpu },
-      { label: "Backend", icon: Server },
-      { label: "Sources", icon: Database },
-      { label: "Secure", icon: Lock },
+      { label: "REST API", icon: Server },
+      { label: "Data", icon: Database },
+      { label: "Security", icon: Lock },
+      { label: "Reuse", icon: Network },
     ],
-    caseStudyHref: contactHref,
-    codeHref: githubUrl,
+    caseStudyHref: "/projects/enterprise-api-platform",
   };
 
-  const projects = [
+  const visibleProjects = [
     {
-      title: "Intelligent Document Automation Platform",
-      status: "In Progress",
-      description:
-        "In-development document automation service built to convert PDFs into structured data for downstream workflows.",
-      bullets: [
-        {
-          text: "Designed to reduce manual document review by automating ingestion, extraction, and downstream handoff",
-          icon: FileJson,
-        },
-        {
-          text: "Aimed at making document intelligence available through secure backend workflows",
-          icon: Workflow,
-        },
-      ],
-      tags: ["Python", "LLMs", "FastAPI", "ETL Pipelines"],
-      metadata: [
-        { label: "API", icon: Server },
-        { label: "AI", icon: Cpu },
-      ],
-      demoHref: contactHref,
-      codeHref: githubUrl,
-    },
-    {
-      title: "Enterprise Integration Services",
+      title: "Cloud-Native Engineering Platform",
       status: "Production Work",
-      description:
-        "Production integration work built to move institutional data reliably across a 500+ enterprise ecosystem.",
+      description: "Declarative infrastructure and automated delivery workflows for enterprise applications.",
       bullets: [
-        {
-          text: "Delivered 25 integrations supporting secure, high-volume data exchange across enterprise platforms",
-          icon: Network,
-        },
-        {
-          text: "Improved reliability with monitoring, logging, and error recovery for production automation pipelines",
-          icon: ShieldCheck,
-        },
+        { text: "Established RKE2 Kubernetes infrastructure and Argo CD for declarative deployments", icon: Cloud },
+        { text: "Implemented GitHub engineering workflows, automated testing, and deployment validation", icon: Workflow },
       ],
-      tags: ["Java", "Spring Boot", "Backend Services", "OAuth", "Automation"],
-      metadata: [
-        { label: "Scale", icon: Cloud },
-        { label: "Automation", icon: Server },
-      ],
-      demoHref: contactHref,
-      codeHref: githubUrl,
+      tags: ["RKE2", "Kubernetes", "Argo CD", "GitHub Actions", "Docker"],
+      caseStudyHref: "/projects/cloud-native-platform",
     },
     {
       title: "Reusable Component Framework",
-      description:
-        "Reusable web framework work that reduced repeated setup and made custom application delivery more efficient.",
+      status: "Professional Work",
+      description: "Reusable web framework work that reduced repeated setup and made custom application delivery more efficient.",
       bullets: [
-        {
-          text: "Reduced typical project staffing from 3 developers to 1 by standardizing repeatable build patterns",
-          icon: Terminal,
-        },
-        {
-          text: "Supported high-traffic web platforms for e-commerce and multi-location businesses",
-          icon: Database,
-        },
+        { text: "Reduced typical project staffing from 3 developers to 1 by standardizing repeatable build patterns", icon: Terminal },
+        { text: "Supported high-traffic web platforms for e-commerce and multi-location businesses", icon: Database },
       ],
-      tags: ["React", "TypeScript", "Node.js", "CMS"],
-      metadata: [
-        { label: "Frontend", icon: Terminal },
-        { label: "Backend", icon: Server },
-      ],
-      demoHref: contactHref,
-      codeHref: githubUrl,
+      tags: ["Component Architecture", "JavaScript", "CMS"],
+      caseStudyHref: "/projects/reusable-web-framework",
     },
   ];
-
-  const visibleProjects = projects.slice(0, 2);
 
   return (
     <section id="work" className="py-24 sm:py-32 px-4 sm:px-6 overflow-x-clip">
@@ -225,7 +158,7 @@ export function ProjectsSection() {
                 <CardBody className="apple-motion h-auto w-full rounded-xl border-t-2 border-t-[var(--accent-indigo)] border-x border-b border-border/80 bg-card/80 backdrop-blur-sm p-4 sm:p-6 md:p-8 group relative overflow-hidden shadow-sm hover:border-border hover:bg-card hover:shadow-xl dark:hover:shadow-emerald-500/[0.08]">
                   <div className="apple-fade pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--glow-indigo)] via-transparent to-transparent opacity-[0.035] group-hover:opacity-[0.06]" />
 
-            <div className="relative flex flex-col lg:flex-row gap-8 lg:gap-10 items-start [transform-style:preserve-3d]">
+            <div className={`relative flex flex-col lg:flex-row gap-8 lg:gap-10 items-start [transform-style:preserve-3d] ${styles.spotlightLayout}`}>
               <div className="flex-1 min-w-0 w-full">
                 <div className="mb-6">
                   <div className="mb-3 flex items-center justify-between gap-3">
@@ -242,7 +175,7 @@ export function ProjectsSection() {
                     <CardItem
                       translateZ={50}
                       as="h3"
-                      className="apple-color text-xl sm:text-2xl font-semibold group-hover:text-[var(--accent-indigo)]"
+                      className={`apple-color text-xl sm:text-2xl font-semibold group-hover:text-[var(--accent-indigo)] ${styles.spotlightTitle}`}
                     >
                       {featuredProject.title}
                     </CardItem>
@@ -293,7 +226,7 @@ export function ProjectsSection() {
                   {featuredProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="apple-motion px-2.5 py-1 bg-accent/50 text-xs rounded-md font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5"
+                      className={`apple-motion px-2.5 py-1 bg-accent/50 text-xs rounded-md font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5 ${styles.spotlightTag}`}
                     >
                       {tag}
                     </span>
@@ -301,8 +234,8 @@ export function ProjectsSection() {
                 </CardItem>
 
                 <CardItem translateZ={35} className="flex w-full flex-col sm:flex-row flex-wrap gap-3">
-                  <motion.a
-                    href={featuredProject.caseStudyHref}
+                  <MotionLink
+                    href={featuredProject.caseStudyHref} scroll={false}
                     whileHover={{ y: -3, scale: 1.01 }}
                     whileTap={{ y: -1, scale: 0.99 }}
                     transition={smoothSpring}
@@ -310,20 +243,7 @@ export function ProjectsSection() {
                   >
                     Case Study
                     <ExternalLink className="w-4 h-4" />
-                  </motion.a>
-
-                  <motion.a
-                    href={featuredProject.codeHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ y: -3, scale: 1.01 }}
-                    whileTap={{ y: -1, scale: 0.99 }}
-                    transition={smoothSpring}
-                    className="w-full sm:w-auto justify-center px-4 py-2 border border-border rounded-lg text-sm font-medium flex items-center gap-2"
-                  >
-                    <Github className="w-4 h-4" />
-                    GitHub
-                  </motion.a>
+                  </MotionLink>
                 </CardItem>
               </div>
 
@@ -331,7 +251,7 @@ export function ProjectsSection() {
 
               <CardItem
                 translateZ={80}
-                className="apple-motion hidden md:flex lg:w-[410px] xl:w-[460px] shrink-0 bg-muted/50 rounded-xl p-4 md:p-6 border border-border h-fit w-full flex-col min-w-0 overflow-hidden group-hover:bg-muted/60 group-hover:shadow-xl"
+                className={`apple-motion lg:w-[410px] xl:w-[460px] shrink-0 bg-muted/50 rounded-xl p-4 md:p-6 border border-border h-fit w-full flex-col min-w-0 overflow-hidden group-hover:bg-muted/60 group-hover:shadow-xl ${styles.snapshot}`}
               >
                 <div className="mb-5 flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-4">
@@ -340,7 +260,7 @@ export function ProjectsSection() {
                         project_snapshot
                       </div>
                       <div className="mt-2 text-lg font-semibold text-foreground">
-                        Document Q&A in development
+                        Centralized enterprise services
                       </div>
                     </div>
 
@@ -364,7 +284,7 @@ export function ProjectsSection() {
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                       Mode
                     </div>
-                    <div className="mt-1 text-sm font-medium">Document Q&A</div>
+                    <div className="mt-1 text-sm font-medium">REST API</div>
                   </div>
 
                   <div>
@@ -376,28 +296,28 @@ export function ProjectsSection() {
 
                   <div>
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Retrieval
+                      Data
                     </div>
-                    <div className="mt-1 text-sm font-medium">Vector search</div>
+                    <div className="mt-1 text-sm font-medium">PostgreSQL / Redis</div>
                   </div>
 
                   <div>
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                       Backend
                     </div>
-                    <div className="mt-1 text-sm font-medium">Backend services</div>
+                    <div className="mt-1 text-sm font-medium">Spring Boot</div>
                   </div>
                 </div>
 
                 <div className="mt-5 space-y-3 text-xs text-muted-foreground">
                   <div className="flex items-start gap-2">
                     <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-indigo)]" />
-                    <span>Embeddings, document metadata, and source references stay searchable.</span>
+                    <span>Shared services standardize access to enterprise data.</span>
                   </div>
 
                   <div className="flex items-start gap-2">
                     <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-500" />
-                    <span>Responses point back to indexed source material.</span>
+                    <span>Authentication and authorization protect service access.</span>
                   </div>
                 </div>
               </CardItem>
@@ -441,7 +361,7 @@ export function ProjectsSection() {
                         <div className="flex items-center gap-2 shrink-0">
                           {project.status ? (
                             <span className="inline-flex items-center gap-1.5 rounded-md border border-border/50 bg-muted/50 px-2 py-0.5 text-[11px] font-mono text-muted-foreground">
-                              <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/80" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-teal-500/80" />
                               {project.status}
                             </span>
                           ) : null}
@@ -483,7 +403,7 @@ export function ProjectsSection() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="apple-motion px-2 py-0.5 bg-accent/50 text-xs rounded font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5"
+                            className={`apple-motion px-2 py-0.5 bg-accent/50 text-xs rounded font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5 ${styles.secondaryTag}`}
                           >
                             {tag}
                           </span>
@@ -495,29 +415,16 @@ export function ProjectsSection() {
                       translateZ={35}
                       className="relative flex flex-col sm:flex-row gap-2 pt-4 border-t border-border/50 mt-auto w-full"
                     >
-                      <motion.a
-                        href={project.demoHref}
+                      <MotionLink
+                        href={project.caseStudyHref} scroll={false}
                         whileHover={{ y: -3, scale: 1.01 }}
                         whileTap={{ y: -1, scale: 0.99 }}
                         transition={smoothSpring}
                         className="w-full sm:flex-1 flex items-center justify-center gap-2 py-2 bg-foreground text-background rounded-lg text-sm font-medium"
                       >
                         <ExternalLink className="w-4 h-4" />
-                        Demo
-                      </motion.a>
-
-                      <motion.a
-                        href={project.codeHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ y: -3, scale: 1.01 }}
-                        whileTap={{ y: -1, scale: 0.99 }}
-                        transition={smoothSpring}
-                        className="w-full sm:flex-1 flex items-center justify-center gap-2 py-2 border border-border rounded-lg text-sm"
-                      >
-                        <Github className="w-4 h-4" />
-                        Code
-                      </motion.a>
+                        Case Study
+                      </MotionLink>
                     </CardItem>
                   </CardBody>
                 </CardContainer>
@@ -533,10 +440,8 @@ export function ProjectsSection() {
             variants={actionReveal}
             className="mt-10 flex justify-center"
           >
-            <motion.a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <MotionLink
+              href="/projects" scroll={false}
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ y: -1, scale: 0.99 }}
               transition={smoothSpring}
@@ -544,7 +449,7 @@ export function ProjectsSection() {
             >
               View all projects
               <ArrowRight className="w-4 h-4" />
-            </motion.a>
+            </MotionLink>
           </motion.div>
         </motion.div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowRight, FileText, Terminal as TerminalIcon } from "lucide-react";
 import { useState } from "react";
 import { TypingCommand } from "./ui/typing-command";
 import { Terminal } from "@/components/ui/terminal";
@@ -100,10 +100,7 @@ export function HeroSection() {
               variants={copyReveal}
               className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg"
             >
-              Software engineer with 6+ years of professional experience designing,
-              building, and operating enterprise applications, backend systems,
-              and cloud-native platforms. I connect complex systems and automate
-              business processes to deliver reliable production solutions.
+              Software engineer with 6+ years of experience building full-stack applications, backend services, enterprise integrations, and cloud-native platforms. I combine software architecture, automation, and engineering judgment to deliver reliable, maintainable production systems.
             </motion.p>
 
             <motion.div
@@ -121,15 +118,18 @@ export function HeroSection() {
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
 
-              <motion.button
-                onClick={scrollToContact}
+              <motion.a
+                href="https://files.kylekolstad.com/portfolio/resume/Kyle_Kolstad_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ y: -3, scale: 1.01 }}
                 whileTap={{ y: -1, scale: 0.99 }}
                 transition={smoothSpring}
-                className="w-full sm:w-auto justify-center px-6 py-3 border border-border rounded-lg font-medium flex items-center"
+                className="w-full sm:w-auto justify-center px-6 py-3 border border-border hover:border-[var(--accent-indigo)] rounded-lg font-medium flex items-center gap-2 transition-colors"
               >
-                Get in Touch
-              </motion.button>
+                <FileText className="w-4 h-4 shrink-0" />
+                View Résumé
+            </motion.a>
             </motion.div>
           </motion.div>
 
@@ -148,12 +148,13 @@ export function HeroSection() {
                     "name: Kyle Kolstad",
                     "role: Software Engineer",
                     "experience: 6+ years",
-                    "focus: Backend Systems, Enterprise Integration, Cloud-Native Architecture",
+                    "focus: Full-Stack Development, Backend Systems, Enterprise Integration, Software Architecture",
                   ],
                   1: [
                     "{",
                     '  "stack": [',
-                    '    "Java", "Spring Boot", "PostgreSQL", "Redis",',
+                    '    "Java", "Spring Boot", "React",',
+                    '    "TypeScript", "PostgreSQL", "Redis",',
                     '    "Kubernetes", "Argo CD", "Workday"',
                     "  ]",
                     "}",

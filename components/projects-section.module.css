@@ -1,0 +1,10 @@
+/* Local equivalents of the original card utilities. No global overrides. */
+.spotlightLayout { display: flex; flex-direction: column; gap: 2rem; align-items: flex-start; }
+.snapshot { display: none; width: 100%; flex-shrink: 0; flex-direction: column; }
+.spotlightTitle { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.spotlightTag { padding: .25rem .625rem; }
+.secondaryTag { padding: .125rem .5rem; }
+@media (min-width: 40rem) { .spotlightTitle { font-size: 1.5rem; line-height: 2rem; } }
+@media (min-width: 48rem) { .snapshot { display: flex; } }
+@media (min-width: 64rem) { .spotlightLayout { flex-direction: row; gap: 2.5rem; } .snapshot { width: 410px; } }
+@media (min-width: 80rem) { .snapshot { width: 460px; } }
