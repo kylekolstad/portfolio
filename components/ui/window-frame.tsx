@@ -48,9 +48,21 @@ export function WindowFrame({
         )}
       >
         <div className="flex shrink-0 gap-1.5">
-          <motion.div className="h-3 w-3 rounded-full bg-red-500/80" whileHover={{ scale: 1.08 }} transition={{ duration: 0.2 }} />
-          <motion.div className="h-3 w-3 rounded-full bg-yellow-500/80" whileHover={{ scale: 1.08 }} transition={{ duration: 0.2 }} />
-          <motion.div className="h-3 w-3 rounded-full bg-emerald-500/80" whileHover={{ scale: 1.08 }} transition={{ duration: 0.2 }} />
+          <motion.div
+            className="h-3 w-3 rounded-full bg-red-500/80"
+            whileHover={{ scale: 1.08 }}
+            transition={{ duration: 0.2 }}
+          />
+          <motion.div
+            className="h-3 w-3 rounded-full bg-yellow-500/80"
+            whileHover={{ scale: 1.08 }}
+            transition={{ duration: 0.2 }}
+          />
+          <motion.div
+            className="h-3 w-3 rounded-full bg-emerald-500/80"
+            whileHover={{ scale: 1.08 }}
+            transition={{ duration: 0.2 }}
+          />
         </div>
 
         {isBrowser && address ? (

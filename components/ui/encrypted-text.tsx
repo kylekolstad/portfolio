@@ -26,7 +26,7 @@ function generateRandomCharacter(charset: string): string {
 
 function generateGibberishPreservingSpaces(
   original: string,
-  charset: string
+  charset: string,
 ): string {
   if (!original) return "";
 
@@ -43,7 +43,7 @@ function generateGibberishPreservingSpaces(
 function getDeterministicEncryptedCharacter(
   originalChar: string,
   index: number,
-  charset: string
+  charset: string,
 ): string {
   if (originalChar === " ") return " ";
 
@@ -127,7 +127,8 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
       revealCountRef.current = 0;
 
       const revealControl = animate(0, totalLength, {
-        duration: (Math.max(1, revealDelayMs) * Math.max(1, totalLength)) / 1000,
+        duration:
+          (Math.max(1, revealDelayMs) * Math.max(1, totalLength)) / 1000,
         ease: "linear",
         onUpdate: (latest) => {
           if (isCancelled) return;
@@ -141,7 +142,11 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
 
       const scrambleLoop = async () => {
         while (!isCancelled && revealCountRef.current < totalLength) {
-          for (let index = revealCountRef.current; index < totalLength; index += 1) {
+          for (
+            let index = revealCountRef.current;
+            index < totalLength;
+            index += 1
+          ) {
             scrambleCharsRef.current[index] =
               text[index] === " " ? " " : generateRandomCharacter(charset);
           }
@@ -174,7 +179,7 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
       ref={ref}
       className={cn(
         "relative inline-block align-baseline overflow-visible",
-        className
+        className,
       )}
       aria-label={text}
       role="text"
@@ -196,13 +201,13 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
               ? char
               : char === " "
                 ? " "
-                : scrambleCharsRef.current[index] ?? char;
+                : (scrambleCharsRef.current[index] ?? char);
 
           return (
             <span
               key={index}
               className={cn(
-                isRevealed ? revealedClassName : encryptedClassName
+                isRevealed ? revealedClassName : encryptedClassName,
               )}
             >
               {displayChar}

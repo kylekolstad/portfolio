@@ -1,13 +1,7 @@
-
 "use client";
 
 import { motion } from "motion/react";
-import {
-  Mail,
-  Linkedin,
-  Github,
-  Terminal as TerminalIcon,
-} from "lucide-react";
+import { Mail, Linkedin, Github, Terminal as TerminalIcon } from "lucide-react";
 import { useState } from "react";
 import { TypingCommand } from "./ui/typing-command";
 import { Terminal } from "@/components/ui/terminal";

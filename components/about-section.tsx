@@ -51,8 +51,14 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about" className="relative isolate py-20 sm:py-32 px-4 sm:px-6 overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-accent/20 dark:bg-accent/10" />
+    <section
+      id="about"
+      className="relative isolate py-20 sm:py-32 px-4 sm:px-6 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-accent/20 dark:bg-accent/10"
+      />
       <div className="max-w-7xl mx-auto w-full min-w-0">
         <motion.div
           viewport={sectionViewport}
@@ -100,9 +106,10 @@ export function AboutSection() {
                 variants={copyReveal}
                 className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               >
-                I build software that connects business requirements with reliable
-                technical solutions, from backend services and enterprise
-                integrations to secure infrastructure and automated delivery.
+                I build software that connects business requirements with
+                reliable technical solutions, from backend services and
+                enterprise integrations to secure infrastructure and automated
+                delivery.
               </motion.p>
             </div>
           </motion.div>
@@ -130,7 +137,7 @@ export function AboutSection() {
                         {card.label}
                       </span>
 
-                      <h3 className="apple-color text-lg sm:text-xl font-semibold leading-snug group-hover:text-[var(--accent-indigo)]">
+                      <h3 className="text-lg sm:text-xl font-semibold leading-snug group-hover:text-[var(--accent-indigo)]">
                         {card.title}
                       </h3>
                     </div>

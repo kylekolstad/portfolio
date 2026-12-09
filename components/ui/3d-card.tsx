@@ -57,7 +57,7 @@ export const CardContainer = ({
       <div
         className={cn(
           "py-20 flex items-center justify-center",
-          containerClassName
+          containerClassName,
         )}
         style={{
           perspective: "1000px",
@@ -70,7 +70,7 @@ export const CardContainer = ({
           onMouseLeave={handleMouseLeave}
           className={cn(
             "apple-motion flex items-center justify-center relative",
-            className
+            className,
           )}
           style={{
             transformStyle: "preserve-3d",
@@ -94,7 +94,7 @@ export const CardBody = ({
     <div
       className={cn(
         "h-96 w-96 [transform-style:preserve-3d]  [&>*]:[transform-style:preserve-3d]",
-        className
+        className,
       )}
     >
       {children}
@@ -144,11 +144,7 @@ export const CardItem = ({
   };
 
   return (
-    <Tag
-      ref={ref}
-      className={cn("apple-motion w-fit", className)}
-      {...rest}
-    >
+    <Tag ref={ref} className={cn("apple-motion w-fit", className)} {...rest}>
       {children}
     </Tag>
   );

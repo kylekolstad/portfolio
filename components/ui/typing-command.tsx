@@ -89,7 +89,10 @@ export function TypingCommand({
   }, [active, command, speed, cursorHideDelay]);
 
   return (
-    <span ref={rootRef} className={`inline-flex min-w-0 max-w-full items-center ${className}`}>
+    <span
+      ref={rootRef}
+      className={`inline-flex min-w-0 max-w-full items-center ${className}`}
+    >
       <span className="min-w-0 break-all">{typed}</span>
 
       {showCursor && (
@@ -106,7 +109,12 @@ export function TypingCommand({
             isTyping
               ? undefined
               : isInView
-                ? { duration: 1.06, repeat: Infinity, ease: "linear", times: [0, 0.48, 0.49, 1] }
+                ? {
+                    duration: 1.06,
+                    repeat: Infinity,
+                    ease: "linear",
+                    times: [0, 0.48, 0.49, 1],
+                  }
                 : undefined
           }
         />

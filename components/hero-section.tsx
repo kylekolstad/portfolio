@@ -25,7 +25,9 @@ export function HeroSection() {
   };
 
   const scrollToExperience = () => {
-    document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("experience")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -100,7 +102,11 @@ export function HeroSection() {
               variants={copyReveal}
               className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg"
             >
-              Software engineer with 6+ years of experience building full-stack applications, backend services, enterprise integrations, and cloud-native platforms. I combine software architecture, automation, and engineering judgment to deliver reliable, maintainable production systems.
+              Software engineer with 6+ years of experience building full-stack
+              applications, backend services, enterprise integrations, and
+              cloud-native platforms. I combine software architecture,
+              automation, and engineering judgment to deliver reliable,
+              maintainable production systems.
             </motion.p>
 
             <motion.div
@@ -129,7 +135,7 @@ export function HeroSection() {
               >
                 <FileText className="w-4 h-4 shrink-0" />
                 View Résumé
-            </motion.a>
+              </motion.a>
             </motion.div>
           </motion.div>
 

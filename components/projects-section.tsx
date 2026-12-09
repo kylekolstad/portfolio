@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./projects-section.module.css";
 import { motion } from "motion/react";
 import {
   ExternalLink,
@@ -18,6 +17,7 @@ import {
   SearchCheck,
 } from "lucide-react";
 import { useState } from "react";
+import { projects, type Project } from "@/lib/projects";
 import { TypingCommand } from "./ui/typing-command";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import { EncryptedText } from "@/components/ui/encrypted-text";
@@ -37,54 +37,59 @@ import {
 
 const MotionLink = motion.create(Link);
 
+const projectBulletIcons = {
+  "enterprise-api-platform": [Network, ShieldCheck, Server],
+  "enterprise-workforce-synchronization": [Database, SearchCheck, Workflow],
+  "cloud-native-platform": [Cloud, Workflow, ShieldCheck],
+} as const;
+
+function toFeaturedCard(project: Project) {
+  const icons =
+    projectBulletIcons[project.slug as keyof typeof projectBulletIcons];
+  return {
+    title: project.title,
+    status:
+      project.status === "Professional"
+        ? project.category === "Platform"
+          ? "Production Work"
+          : "Professional Work"
+        : project.status,
+    description: project.summary,
+    bullets: project.approach.map((text, index) => ({
+      text,
+      icon: icons?.[index] ?? Workflow,
+    })),
+    tags: project.stack,
+    caseStudyHref: `/projects/${project.slug}`,
+  };
+}
+
 export function ProjectsSection() {
   const [commandStarted, setCommandStarted] = useState(false);
   const featuredProject = {
-    title: "Centralized Enterprise API Platform",
-    status: "Testing Phase",
-    description: "Architected and developed a shared backend platform to standardize secure enterprise data access and promote service reuse.",
-    bullets: [
-      { text: "Proposed and developed a centralized REST API platform", icon: Network },
-      { text: "Implemented authentication, authorization, and centralized secrets management", icon: ShieldCheck },
-      { text: "Designed reusable services for enterprise applications", icon: Server },
-    ],
-    tags: ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "Okta"],
+    ...toFeaturedCard(
+      projects.find((project) => project.slug === "enterprise-api-platform")!,
+    ),
     metadata: [
       { label: "REST API", icon: Server },
       { label: "Data", icon: Database },
       { label: "Security", icon: Lock },
       { label: "Reuse", icon: Network },
     ],
-    caseStudyHref: "/projects/enterprise-api-platform",
   };
-
   const visibleProjects = [
-    {
-      title: "Cloud-Native Engineering Platform",
-      status: "Production Work",
-      description: "Declarative infrastructure and automated delivery workflows for enterprise applications.",
-      bullets: [
-        { text: "Established RKE2 Kubernetes infrastructure and Argo CD for declarative deployments", icon: Cloud },
-        { text: "Implemented GitHub engineering workflows, automated testing, and deployment validation", icon: Workflow },
-      ],
-      tags: ["RKE2", "Kubernetes", "Argo CD", "GitHub Actions", "Docker"],
-      caseStudyHref: "/projects/cloud-native-platform",
-    },
-    {
-      title: "Reusable Component Framework",
-      status: "Professional Work",
-      description: "Reusable web framework work that reduced repeated setup and made custom application delivery more efficient.",
-      bullets: [
-        { text: "Reduced typical project staffing from 3 developers to 1 by standardizing repeatable build patterns", icon: Terminal },
-        { text: "Supported high-traffic web platforms for e-commerce and multi-location businesses", icon: Database },
-      ],
-      tags: ["Component Architecture", "JavaScript", "CMS"],
-      caseStudyHref: "/projects/reusable-web-framework",
-    },
-  ];
+    "enterprise-workforce-synchronization",
+    "cloud-native-platform",
+  ]
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is Project => Boolean(project?.featured))
+    .map(toFeaturedCard);
 
   return (
-    <section id="work" className="py-24 sm:py-32 px-4 sm:px-6 bg-accent/20 dark:bg-accent/10 overflow-x-clip">
+    <section
+      id="work"
+      className="bg-accent/20 dark:bg-accent/10 py-24 sm:py-32 px-4 sm:px-6 overflow-x-clip"
+    >
       <div className="max-w-7xl mx-auto w-full min-w-0">
         <motion.div
           viewport={sectionViewport}
@@ -133,9 +138,9 @@ export function ProjectsSection() {
                   variants={copyReveal}
                   className="mt-3 text-muted-foreground text-base sm:text-lg max-w-2xl"
                 >
-                  Work focused on production value: reliable data movement,
-                  less manual effort, easier access to information, and systems
-                  that hold up beyond launch.
+                  Work focused on production value: reliable data movement, less
+                  manual effort, easier access to information, and systems that
+                  hold up beyond launch.
                 </motion.p>
               </div>
             </div>
@@ -155,174 +160,194 @@ export function ProjectsSection() {
               className="w-full"
               rotationStrength={130}
             >
-                <CardBody className="apple-motion h-auto w-full rounded-xl border-t-2 border-t-[var(--accent-indigo)] border-x border-b border-border/80 bg-card/80 backdrop-blur-sm p-4 sm:p-6 md:p-8 group relative overflow-hidden shadow-sm hover:border-border hover:bg-card hover:shadow-xl dark:hover:shadow-emerald-500/[0.08]">
-                  <div className="apple-fade pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--glow-indigo)] via-transparent to-transparent opacity-[0.035] group-hover:opacity-[0.06]" />
+              <CardBody className="apple-motion h-auto w-full rounded-xl border-t-2 border-t-[var(--accent-indigo)] border-x border-b border-border/80 bg-card/80 backdrop-blur-sm p-4 sm:p-6 md:p-8 group relative overflow-hidden shadow-sm hover:border-border hover:bg-card hover:shadow-xl dark:hover:shadow-emerald-500/[0.08]">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--glow-indigo)] via-transparent to-transparent opacity-[0.035] group-hover:opacity-[0.06]" />
 
-            <div className={`relative flex flex-col lg:flex-row gap-8 lg:gap-10 items-start [transform-style:preserve-3d] ${styles.spotlightLayout}`}>
-              <div className="flex-1 min-w-0 w-full">
-                <div className="mb-6">
-                  <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="relative flex flex-col lg:flex-row gap-8 lg:gap-10 items-start [transform-style:preserve-3d]">
+                  <div className="flex-1 min-w-0 w-full">
+                    <div className="mb-6">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <CardItem
+                          translateZ={35}
+                          className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent-indigo)]"
+                        >
+                          <Award className="w-3.5 h-3.5" />
+                          spotlight_build
+                        </CardItem>
+                      </div>
+
+                      <div className="mb-3">
+                        <CardItem
+                          translateZ={50}
+                          as="h3"
+                          className="text-xl sm:text-2xl font-semibold group-hover:text-[var(--accent-indigo)]"
+                        >
+                          {featuredProject.title}
+                        </CardItem>
+                      </div>
+
+                      <CardItem
+                        translateZ={45}
+                        as="p"
+                        className="text-muted-foreground text-sm sm:text-base leading-relaxed"
+                      >
+                        {featuredProject.description}
+                      </CardItem>
+                    </div>
+
+                    <CardItem
+                      translateZ={30}
+                      as="ul"
+                      className="space-y-3 text-sm text-muted-foreground mb-6"
+                    >
+                      {featuredProject.bullets.map((bullet) => (
+                        <li
+                          key={bullet.text}
+                          className="flex items-start gap-2.5"
+                        >
+                          <span className="mt-[2px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] bg-teal-500/10 border border-teal-500/20 text-teal-500">
+                            <bullet.icon className="h-3 w-3" />
+                          </span>
+
+                          <span className="leading-relaxed">{bullet.text}</span>
+                        </li>
+                      ))}
+                    </CardItem>
+
+                    <CardItem
+                      translateZ={25}
+                      className="flex flex-wrap gap-4 mb-6 pb-6 border-b border-border/50"
+                    >
+                      {featuredProject.metadata.map((item) => (
+                        <div
+                          key={item.label}
+                          className="flex items-center gap-1.5 text-sm text-muted-foreground font-mono hover:text-foreground"
+                        >
+                          <item.icon className="w-4 h-4 text-[var(--accent-indigo)]" />
+                          <span>{item.label}</span>
+                        </div>
+                      ))}
+                    </CardItem>
+
+                    <CardItem
+                      translateZ={25}
+                      className="flex flex-wrap gap-2 mb-8"
+                    >
+                      {featuredProject.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="apple-motion px-2.5 py-1 bg-accent/50 text-xs rounded-md font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </CardItem>
+
                     <CardItem
                       translateZ={35}
-                      className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent-indigo)]"
+                      className="flex w-full flex-col sm:flex-row flex-wrap gap-3"
                     >
-                      <Award className="w-3.5 h-3.5" />
-                      spotlight_build
+                      <MotionLink
+                        href={featuredProject.caseStudyHref}
+                        scroll={false}
+                        whileHover={{ y: -3, scale: 1.01 }}
+                        whileTap={{ y: -1, scale: 0.99 }}
+                        transition={smoothSpring}
+                        className="w-full sm:w-auto justify-center px-4 py-2 bg-foreground text-background rounded-lg text-sm font-medium flex items-center gap-2"
+                      >
+                        Case Study
+                        <ExternalLink className="w-4 h-4" />
+                      </MotionLink>
                     </CardItem>
                   </div>
 
-                  <div className="mb-3">
-                    <CardItem
-                      translateZ={50}
-                      as="h3"
-                      className={`apple-color text-xl sm:text-2xl font-semibold group-hover:text-[var(--accent-indigo)] ${styles.spotlightTitle}`}
-                    >
-                      {featuredProject.title}
-                    </CardItem>
-                  </div>
+                  {/* Project Snapshot */}
 
                   <CardItem
-                    translateZ={45}
-                    as="p"
-                    className="text-muted-foreground text-sm sm:text-base leading-relaxed"
+                    translateZ={80}
+                    className="apple-motion lg:w-[410px] xl:w-[460px] shrink-0 bg-muted/50 rounded-xl p-4 md:p-6 border border-border h-fit w-full flex-col min-w-0 overflow-hidden group-hover:bg-muted/60 group-hover:shadow-xl hidden md:flex"
                   >
-                    {featuredProject.description}
+                    <div className="mb-5 flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-4">
+                        <div>
+                          <div className="text-xs font-mono text-muted-foreground">
+                            project_snapshot
+                          </div>
+                          <div className="mt-2 text-lg font-semibold text-foreground">
+                            Centralized enterprise services
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col items-end gap-1">
+                          {featuredProject.status ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/50 bg-muted/50 px-2 py-0.5 text-xs font-mono text-muted-foreground">
+                              <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/80" />
+                              {featuredProject.status}
+                            </span>
+                          ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-indigo)]/30 bg-[var(--accent-indigo)]/10 text-[var(--accent-indigo)]">
+                              <SearchCheck className="h-5 w-5" />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 border-y border-border/50 py-4">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                          Mode
+                        </div>
+                        <div className="mt-1 text-sm font-medium">REST API</div>
+                      </div>
+
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                          Access
+                        </div>
+                        <div className="mt-1 text-sm font-medium">
+                          Authenticated
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                          Data
+                        </div>
+                        <div className="mt-1 text-sm font-medium">
+                          PostgreSQL / Redis
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                          Backend
+                        </div>
+                        <div className="mt-1 text-sm font-medium">
+                          Spring Boot
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 space-y-3 text-xs text-muted-foreground">
+                      <div className="flex items-start gap-2">
+                        <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-indigo)]" />
+                        <span>
+                          Shared services standardize access to enterprise data.
+                        </span>
+                      </div>
+
+                      <div className="flex items-start gap-2">
+                        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-500" />
+                        <span>
+                          Authentication and authorization protect service
+                          access.
+                        </span>
+                      </div>
+                    </div>
                   </CardItem>
                 </div>
-
-                <CardItem
-                  translateZ={30}
-                  as="ul"
-                  className="space-y-3 text-sm text-muted-foreground mb-6"
-                >
-                  {featuredProject.bullets.map((bullet) => (
-                    <li key={bullet.text} className="flex items-start gap-2.5">
-                      <span className="mt-[2px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] bg-teal-500/10 border border-teal-500/20 text-teal-500">
-                        <bullet.icon className="h-3 w-3" />
-                      </span>
-
-                      <span className="leading-relaxed">{bullet.text}</span>
-                    </li>
-                  ))}
-                </CardItem>
-
-                <CardItem
-                  translateZ={25}
-                  className="flex flex-wrap gap-4 mb-6 pb-6 border-b border-border/50"
-                >
-                  {featuredProject.metadata.map((item) => (
-                    <div
-                      key={item.label}
-                      className="apple-color flex items-center gap-1.5 text-sm text-muted-foreground font-mono hover:text-foreground"
-                    >
-                      <item.icon className="w-4 h-4 text-[var(--accent-indigo)]" />
-                      <span>{item.label}</span>
-                    </div>
-                  ))}
-
-                </CardItem>
-
-                <CardItem translateZ={25} className="flex flex-wrap gap-2 mb-8">
-                  {featuredProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`apple-motion px-2.5 py-1 bg-accent/50 text-xs rounded-md font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5 ${styles.spotlightTag}`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </CardItem>
-
-                <CardItem translateZ={35} className="flex w-full flex-col sm:flex-row flex-wrap gap-3">
-                  <MotionLink
-                    href={featuredProject.caseStudyHref} scroll={false}
-                    whileHover={{ y: -3, scale: 1.01 }}
-                    whileTap={{ y: -1, scale: 0.99 }}
-                    transition={smoothSpring}
-                    className="w-full sm:w-auto justify-center px-4 py-2 bg-foreground text-background rounded-lg text-sm font-medium flex items-center gap-2"
-                  >
-                    Case Study
-                    <ExternalLink className="w-4 h-4" />
-                  </MotionLink>
-                </CardItem>
-              </div>
-
-              {/* Project Snapshot */}
-
-              <CardItem
-                translateZ={80}
-                className={`apple-motion lg:w-[410px] xl:w-[460px] shrink-0 bg-muted/50 rounded-xl p-4 md:p-6 border border-border h-fit w-full flex-col min-w-0 overflow-hidden group-hover:bg-muted/60 group-hover:shadow-xl ${styles.snapshot}`}
-              >
-                <div className="mb-5 flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <div className="text-xs font-mono text-muted-foreground">
-                        project_snapshot
-                      </div>
-                      <div className="mt-2 text-lg font-semibold text-foreground">
-                        Centralized enterprise services
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col items-end gap-1">
-                      {featuredProject.status ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-border/50 bg-muted/50 px-2 py-0.5 text-xs font-mono text-muted-foreground">
-                          <span className="h-1.5 w-1.5 rounded-full bg-yellow-500/80" />
-                          {featuredProject.status}
-                        </span>
-                      ) : (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-indigo)]/30 bg-[var(--accent-indigo)]/10 text-[var(--accent-indigo)]">
-                          <SearchCheck className="h-5 w-5" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 border-y border-border/50 py-4">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Mode
-                    </div>
-                    <div className="mt-1 text-sm font-medium">REST API</div>
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Access
-                    </div>
-                    <div className="mt-1 text-sm font-medium">Authenticated</div>
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Data
-                    </div>
-                    <div className="mt-1 text-sm font-medium">PostgreSQL / Redis</div>
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Backend
-                    </div>
-                    <div className="mt-1 text-sm font-medium">Spring Boot</div>
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-3 text-xs text-muted-foreground">
-                  <div className="flex items-start gap-2">
-                    <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-indigo)]" />
-                    <span>Shared services standardize access to enterprise data.</span>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-500" />
-                    <span>Authentication and authorization protect service access.</span>
-                  </div>
-                </div>
-              </CardItem>
-            </div>
-                </CardBody>
+              </CardBody>
             </CardContainer>
           </motion.div>
 
@@ -346,14 +371,14 @@ export function ProjectsSection() {
                   rotationStrength={25}
                 >
                   <CardBody className="apple-motion bg-card/80 backdrop-blur-sm border-t-2 border-t-border border-x border-b border-border/80 rounded-xl p-4 sm:p-6 group flex h-full w-full flex-col shadow-sm hover:border-t-[var(--accent-indigo)] hover:border-border hover:bg-card hover:shadow-xl relative overflow-hidden">
-                    <div className="apple-fade absolute inset-0 bg-gradient-to-br from-[var(--glow-indigo)] via-transparent to-transparent opacity-0 group-hover:opacity-[0.035]" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--glow-indigo)] via-transparent to-transparent opacity-0 group-hover:opacity-[0.035]" />
 
                     <div className="relative flex-1">
                       <div className="mb-3 flex items-start justify-between gap-4">
                         <CardItem
                           as="h4"
                           translateZ={35}
-                          className="apple-color text-lg font-semibold group-hover:text-[var(--accent-indigo)]"
+                          className="text-lg font-semibold group-hover:text-[var(--accent-indigo)]"
                         >
                           {project.title}
                         </CardItem>
@@ -367,7 +392,7 @@ export function ProjectsSection() {
                           ) : null}
 
                           <CardItem translateZ={45}>
-                            <ExternalLink className="apple-fade w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                            <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100" />
                           </CardItem>
                         </div>
                       </div>
@@ -386,12 +411,17 @@ export function ProjectsSection() {
                         className="space-y-3 text-xs text-muted-foreground mb-5"
                       >
                         {project.bullets.map((bullet) => (
-                          <li key={bullet.text} className="flex items-start gap-2">
+                          <li
+                            key={bullet.text}
+                            className="flex items-start gap-2"
+                          >
                             <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-teal-500/10 border border-teal-500/20 text-teal-500">
                               <bullet.icon className="h-2.5 w-2.5" />
                             </span>
 
-                            <span className="leading-relaxed">{bullet.text}</span>
+                            <span className="leading-relaxed">
+                              {bullet.text}
+                            </span>
                           </li>
                         ))}
                       </CardItem>
@@ -403,7 +433,7 @@ export function ProjectsSection() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className={`apple-motion px-2 py-0.5 bg-accent/50 text-xs rounded font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5 ${styles.secondaryTag}`}
+                            className="apple-motion px-2 py-0.5 bg-accent/50 text-xs rounded font-mono text-muted-foreground border border-border/50 hover:border-border hover:bg-card hover:text-foreground hover:shadow-sm hover:-translate-y-0.5"
                           >
                             {tag}
                           </span>
@@ -416,7 +446,8 @@ export function ProjectsSection() {
                       className="relative flex flex-col sm:flex-row gap-2 pt-4 border-t border-border/50 mt-auto w-full"
                     >
                       <MotionLink
-                        href={project.caseStudyHref} scroll={false}
+                        href={project.caseStudyHref}
+                        scroll={false}
                         whileHover={{ y: -3, scale: 1.01 }}
                         whileTap={{ y: -1, scale: 0.99 }}
                         transition={smoothSpring}
@@ -441,7 +472,8 @@ export function ProjectsSection() {
             className="mt-10 flex justify-center"
           >
             <MotionLink
-              href="/projects" scroll={false}
+              href="/projects"
+              scroll={false}
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ y: -1, scale: 0.99 }}
               transition={smoothSpring}

@@ -1,11 +1,11 @@
-import { HeroSection } from '@/components/hero-section'
-import { AboutSection } from '@/components/about-section'
-import { TechStackSection } from '@/components/skills-section'
-import { ExperienceSection } from '@/components/experience-section'
-import { ContactSection } from '@/components/contact-section'
-import { Footer } from '@/components/footer'
-import { EngineeringPhilosophySection } from '@/components/engineering-philosophy-section'
-import { ProjectsSection } from '@/components/projects-section'
+import { HeroSection } from "@/components/hero-section";
+import { AboutSection } from "@/components/about-section";
+import { TechStackSection } from "@/components/skills-section";
+import { ExperienceSection } from "@/components/experience-section";
+import { ContactSection } from "@/components/contact-section";
+import { Footer } from "@/components/footer";
+import { EngineeringPhilosophySection } from "@/components/engineering-philosophy-section";
+import { ProjectsSection } from "@/components/projects-section";
 
 export default function Page() {
   return (
@@ -26,5 +26,5 @@ export default function Page() {
         <Footer />
       </div>
     </div>
-  )
+  );
 }

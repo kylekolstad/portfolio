@@ -75,10 +75,15 @@ export function Experience({
 
           {domains && domains.length > 0 && (
             <div className="mb-4">
-              <p className="mb-2 text-xs font-medium text-foreground">Business Domains Supported</p>
+              <p className="mb-2 text-xs font-medium text-foreground">
+                Business Domains Supported
+              </p>
               <div className="flex flex-wrap gap-2">
                 {domains.map((domain) => (
-                  <span key={domain} className="text-[11px] px-2 py-0.5 bg-accent/50 border border-border/50 rounded text-muted-foreground">
+                  <span
+                    key={domain}
+                    className="text-[11px] px-2 py-0.5 bg-accent/50 border border-border/50 rounded text-muted-foreground"
+                  >
                     {domain}
                   </span>
                 ))}

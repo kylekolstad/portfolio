@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source "./";
 @source "../components";
@@ -167,7 +167,9 @@
 
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
   }
 
   h1 {
@@ -241,15 +243,6 @@ a[href] {
   will-change: transform, translate, scale;
 }
 
-.apple-motion:hover {
-}
-
-.apple-color {
-}
-
-.apple-fade {
-}
-
 button:disabled {
   cursor: not-allowed;
 }
@@ -276,7 +269,6 @@ button:disabled {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-
 }
 
 pre::-webkit-scrollbar,
@@ -314,4 +306,13 @@ img,
 video,
 canvas {
   max-width: 100%;
+}
+
+/* Sticky case-study navigation requires unclipped vertical overflow. */
+@media (min-width: 1024px) {
+  html:has(.case-study-page),
+  body:has(.case-study-page) {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
 }

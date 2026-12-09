@@ -53,8 +53,26 @@ export function ExperienceSection() {
         "Administered Workday enterprise security and secured application services through authentication, authorization, security auditing, and centralized secrets management.",
         "Strengthened production reliability through integration monitoring, root-cause analysis, systematic debugging, data validation, error handling, and recovery mechanisms.",
       ],
-      tags: ["Java", "Spring Boot", "Kubernetes", "Argo CD", "Workday", "Constituo", "PostgreSQL", "Redis", "Okta"],
-      domains: ["Human Resources", "Payroll", "Finance", "Benefits", "Student Information Systems", "Academic Operations", "Institutional Technology Services"],
+      tags: [
+        "Java",
+        "Spring Boot",
+        "Kubernetes",
+        "Argo CD",
+        "Workday",
+        "Constituo",
+        "PostgreSQL",
+        "Redis",
+        "Okta",
+      ],
+      domains: [
+        "Human Resources",
+        "Payroll",
+        "Finance",
+        "Benefits",
+        "Student Information Systems",
+        "Academic Operations",
+        "Institutional Technology Services",
+      ],
     },
     {
       date: "Founded 2023",
@@ -67,7 +85,13 @@ export function ExperienceSection() {
         "Audited prospective clients' websites for usability, search visibility, performance, and conversion opportunities; created tailored redesign concepts in Figma.",
         "Produced personalized video analyses to explain technical findings, design recommendations, and potential business improvements to prospective clients.",
       ],
-      tags: ["Figma", "Website Audits", "Marketing Automation", "SEO", "Business Development"],
+      tags: [
+        "Figma",
+        "Website Audits",
+        "Marketing Automation",
+        "SEO",
+        "Business Development",
+      ],
     },
     {
       date: "2020 - 2023",
@@ -113,11 +137,14 @@ export function ExperienceSection() {
       subTitle: "Computer Science | Minor in Business (AACSB Accredited)",
       org: "University of Wisconsin-River Falls",
       orgUrl: "https://www.uwrf.edu",
-    }
+    },
   ];
 
   return (
-    <section id="experience" className="py-20 sm:py-32 px-4 sm:px-6 overflow-x-clip">
+    <section
+      id="experience"
+      className="py-20 sm:py-32 px-4 sm:px-6 overflow-x-clip"
+    >
       <div className="max-w-4xl mx-auto w-full min-w-0">
         <motion.div
           viewport={sectionViewport}
@@ -163,11 +190,11 @@ export function ExperienceSection() {
               variants={copyReveal}
               className="text-muted-foreground text-lg"
             >
-              Professional experience spanning application development, enterprise
-              integrations, cloud-native architecture, security, and automation.
-              My work includes 25+ integrations delivered within a 500+ integration
-              ecosystem and a reusable framework that reduced typical project
-              staffing from three developers to one.
+              Professional experience spanning application development,
+              enterprise integrations, cloud-native architecture, security, and
+              automation. My work includes 25+ integrations delivered within a
+              500+ integration ecosystem and a reusable framework that reduced
+              typical project staffing from three developers to one.
             </motion.p>
 
             <motion.a
@@ -192,48 +219,47 @@ export function ExperienceSection() {
             variants={panelReveal}
             transition={{ ...panelTransition, delay: 0, duration: 0.64 }}
           >
-          <WindowFrame
-            variant="terminal"
-            title="impact.log"
-          >
-            <motion.div
-              className="p-6 md:p-8 space-y-12"
-            >
-              {experiences.map((exp, index) => (
-                <motion.div
-                  key={index}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  variants={entryReveal}
-                  transition={{ delay: index * 0.1 }}
+            <WindowFrame variant="terminal" title="impact.log">
+              <motion.div className="p-6 md:p-8 space-y-12">
+                {experiences.map((exp, index) => (
+                  <motion.div
+                    key={index}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    variants={entryReveal}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Experience
+                      date={exp.date}
+                      title={exp.title}
+                      org={exp.org}
+                      orgUrl={exp.orgUrl}
+                      bullets={exp.bullets}
+                      tags={exp.tags}
+                      subTitle={exp.subTitle}
+                      domains={exp.domains}
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+              {/* Simple Log Footer */}
+              <div className="bg-muted/10 border-t border-border px-6 py-4 flex items-center gap-2 text-muted-foreground text-xs">
+                <motion.span
+                  className="text-teal-500"
+                  whileInView={{ opacity: [0.35, 1, 0.35] }}
+                  viewport={{ once: false, amount: 0.5 }}
+                  transition={{
+                    duration: 1.2,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
                 >
-                  <Experience
-                    date={exp.date}
-                    title={exp.title}
-                    org={exp.org}
-                    orgUrl={exp.orgUrl}
-                    bullets={exp.bullets}
-                    tags={exp.tags}
-                    subTitle={exp.subTitle}
-                    domains={exp.domains}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
-            {/* Simple Log Footer */}
-            <div className="bg-muted/10 border-t border-border px-6 py-4 flex items-center gap-2 text-muted-foreground text-xs">
-              <motion.span
-                className="text-teal-500"
-                whileInView={{ opacity: [0.35, 1, 0.35] }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity }}
-              >
-                _
-              </motion.span>
-              <span>Waiting for new log entries...</span>
-            </div>
-          </WindowFrame>
+                  _
+                </motion.span>
+                <span>Waiting for new log entries...</span>
+              </div>
+            </WindowFrame>
           </motion.div>
         </motion.div>
       </div>

@@ -1,13 +1,13 @@
-const baseUrl = 'https://kylekolstad.com'
+const baseUrl = "https://kylekolstad.com";
 
 export default function robots() {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/',
+        userAgent: "*",
+        allow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-  }
+  };
 }

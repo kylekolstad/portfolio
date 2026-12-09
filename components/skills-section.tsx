@@ -1,7 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Briefcase, FileDown, Globe, Lock, Terminal, Boxes, Workflow, ShieldCheck } from "lucide-react";
+import {
+  Briefcase,
+  FileDown,
+  Globe,
+  Lock,
+  Terminal,
+  Boxes,
+  Workflow,
+  ShieldCheck,
+} from "lucide-react";
 import type { ComponentType } from "react";
 import { useState } from "react";
 import {
@@ -47,31 +56,20 @@ export function TechStackSection() {
   const [browserInView, setBrowserInView] = useState(false);
 
   const stackConfig = {
-  languages: [
-      "Java", "Python", "SQL",
-      "JavaScript", "TypeScript"
-    ],
-    application: [
-      "Spring Boot", "React", "Next.js",
-      "Angular", "Node.js"
-    ],
-    data: [
-      "PostgreSQL", "Oracle", "Redis"
-    ],
-    integration: [
-      "REST", "SOAP", "XML", "XSLT", "SFTP"
-    ],
+    languages: ["Java", "Python", "SQL", "JavaScript", "TypeScript"],
+    application: ["Spring Boot", "React", "Next.js", "Angular", "Node.js"],
+    data: ["PostgreSQL", "Oracle", "Redis"],
+    integration: ["REST", "SOAP", "XML", "XSLT", "SFTP"],
     platform: [
-      "Kubernetes", "Docker", "Argo CD",
-      "GitHub Actions", "Linux", "AWS"
+      "Kubernetes",
+      "Docker",
+      "Argo CD",
+      "GitHub Actions",
+      "Linux",
+      "AWS",
     ],
-    security: [
-      "Okta", "OAuth 2.0", "JWT", "RBAC"
-    ],
-    enterprise: [
-      "Workday", "Workday Studio",
-      "Constituo", "Ellucian Banner"
-    ]
+    security: ["Okta", "OAuth 2.0", "JWT", "RBAC"],
+    enterprise: ["Workday", "Workday Studio", "Constituo", "Ellucian Banner"],
   };
 
   const row1: Array<{ name: string; icon: SliderIcon; color: string }> = [
@@ -141,7 +139,7 @@ export function TechStackSection() {
       id: `${category}-open`,
       content: (
         <>
-          <span>  </span>
+          <span> </span>
           <span className={syntax.property}>{category}</span>
           <span className={syntax.punctuation}>: [</span>
         </>
@@ -152,7 +150,7 @@ export function TechStackSection() {
       id: `${category}-items`,
       content: (
         <>
-          <span>    </span>
+          <span> </span>
           {items.map((item, itemIndex) => (
             <span key={`${category}-${item}`}>
               <span className={syntax.string}>"{item}"</span>
@@ -173,7 +171,7 @@ export function TechStackSection() {
       id: `${category}-close`,
       content: (
         <>
-          <span>  </span>
+          <span> </span>
           <span className={syntax.punctuation}>]</span>
 
           {categoryIndex < Object.entries(stackConfig).length - 1 && (
@@ -249,9 +247,10 @@ export function TechStackSection() {
               variants={copyReveal}
               className="text-muted-foreground text-base sm:text-lg max-w-2xl"
             >
-              Tools and platforms I use across application development, enterprise
-              integration, data engineering, cloud-native infrastructure, and
-              security, with an emphasis on reliable production systems.
+              Tools and platforms I use across application development,
+              enterprise integration, data engineering, cloud-native
+              infrastructure, and security, with an emphasis on reliable
+              production systems.
             </motion.p>
           </motion.div>
 
@@ -318,7 +317,12 @@ export function TechStackSection() {
                     viewport={{ once: false, amount: 0.2 }}
                     onViewportEnter={() => setBrowserInView(true)}
                     onViewportLeave={() => setBrowserInView(false)}
-                    transition={{ delay: 0.1, duration: 0.68, ease: appleEase, opacity: { duration: 0.56, ease: "easeOut" } }}
+                    transition={{
+                      delay: 0.1,
+                      duration: 0.68,
+                      ease: appleEase,
+                      opacity: { duration: 0.56, ease: "easeOut" },
+                    }}
                     aria-hidden={!showBrowserWindow}
                     className={`w-full min-w-0 h-full ${
                       showBrowserWindow
@@ -332,112 +336,119 @@ export function TechStackSection() {
                       contentClassName="h-[calc(100%-45px)]"
                       address={
                         <div className="flex min-w-0 items-center gap-2 rounded-md border border-border bg-background/70 px-3 py-1.5 text-xs font-mono text-muted-foreground">
-                        <Globe className="w-3.5 h-3.5 shrink-0 text-[var(--accent-indigo)]" />
+                          <Globe className="w-3.5 h-3.5 shrink-0 text-[var(--accent-indigo)]" />
 
-                        <span className="truncate">
-                          http://localhost:5173/stack-runtime
-                        </span>
+                          <span className="truncate">
+                            http://localhost:5173/stack-runtime
+                          </span>
                         </div>
                       }
                     >
+                      {/* Browser Body */}
+                      <div className="relative h-full min-h-[215px] overflow-hidden bg-[radial-gradient(rgba(15,23,42,0.07)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] bg-card sm:min-h-[295px] lg:min-h-0">
+                        <div className="absolute inset-y-0 left-0 w-8 sm:w-10 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
+                        <div className="absolute inset-y-0 right-0 w-8 sm:w-10 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
-                    {/* Browser Body */}
-                    <div className="relative h-full min-h-[215px] overflow-hidden bg-[radial-gradient(rgba(15,23,42,0.07)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] bg-card sm:min-h-[295px] lg:min-h-0">
-                      <div className="absolute inset-y-0 left-0 w-8 sm:w-10 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
-                      <div className="absolute inset-y-0 right-0 w-8 sm:w-10 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
+                        <div className="h-full w-full overflow-visible flex flex-col justify-center gap-5 sm:gap-7 py-6 sm:py-8">
+                          {/* Row 1 */}
+                          <div className="relative w-full max-w-full overflow-x-hidden overflow-y-visible py-2">
+                            <motion.div
+                              className="flex w-max will-change-transform"
+                              animate={
+                                showBrowserWindow && browserInView
+                                  ? { x: ["0%", "-50%"] }
+                                  : { x: "0%" }
+                              }
+                              transition={
+                                showBrowserWindow && browserInView
+                                  ? {
+                                      duration: 44,
+                                      ease: "linear",
+                                      repeat: Infinity,
+                                    }
+                                  : { duration: 0 }
+                              }
+                            >
+                              {[1, 2].map((set) => (
+                                <div
+                                  key={set}
+                                  className="flex gap-3 sm:gap-4 pr-3 sm:pr-4 shrink-0"
+                                >
+                                  {row1.map((tech) => (
+                                    <motion.div
+                                      key={`${tech.name}-${set}`}
+                                      whileHover={{ y: -5, scale: 1.02 }}
+                                      whileTap={{ y: -2, scale: 0.99 }}
+                                      transition={smoothSpring}
+                                      className="flex items-center gap-2.5 sm:gap-4 px-4 sm:px-6 py-2.5 sm:py-3.5 bg-card/80 backdrop-blur-sm border border-border/80 rounded-2xl shadow-sm shrink-0"
+                                    >
+                                      <span className="flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
+                                        <tech.icon
+                                          size="100%"
+                                          className={`h-full w-full ${tech.color}`}
+                                        />
+                                      </span>
 
-                      <div className="h-full w-full overflow-visible flex flex-col justify-center gap-5 sm:gap-7 py-6 sm:py-8">
-                        {/* Row 1 */}
-                        <div className="relative w-full max-w-full overflow-x-hidden overflow-y-visible py-2">
-                          <motion.div
-                            className="flex w-max will-change-transform"
-                            animate={
-                              showBrowserWindow && browserInView
-                                ? { x: ["0%", "-50%"] }
-                                : { x: "0%" }
-                            }
-                            transition={
-                              showBrowserWindow && browserInView
-                                ? { duration: 44, ease: "linear", repeat: Infinity }
-                                : { duration: 0 }
-                            }
-                          >
-                            {[1, 2].map((set) => (
-                              <div
-                                key={set}
-                                className="flex gap-3 sm:gap-4 pr-3 sm:pr-4 shrink-0"
-                              >
-                                {row1.map((tech) => (
-                                  <motion.div
-                                    key={`${tech.name}-${set}`}
-                                    whileHover={{ y: -5, scale: 1.02 }}
-                                    whileTap={{ y: -2, scale: 0.99 }}
-                                    transition={smoothSpring}
-                                    className="flex items-center gap-2.5 sm:gap-4 px-4 sm:px-6 py-2.5 sm:py-3.5 bg-card/80 backdrop-blur-sm border border-border/80 rounded-2xl shadow-sm shrink-0"
-                                  >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
-                                      <tech.icon
-                                        size="100%"
-                                        className={`h-full w-full ${tech.color}`}
-                                      />
-                                    </span>
+                                      <span className="text-sm sm:text-lg font-medium text-foreground whitespace-nowrap">
+                                        {tech.name}
+                                      </span>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              ))}
+                            </motion.div>
+                          </div>
 
-                                    <span className="text-sm sm:text-lg font-medium text-foreground whitespace-nowrap">
-                                      {tech.name}
-                                    </span>
-                                  </motion.div>
-                                ))}
-                              </div>
-                            ))}
-                          </motion.div>
-                        </div>
+                          {/* Row 2 */}
+                          <div className="relative w-full max-w-full overflow-x-hidden overflow-y-visible py-2">
+                            <motion.div
+                              className="flex w-max will-change-transform"
+                              animate={
+                                showBrowserWindow && browserInView
+                                  ? { x: ["-50%", "0%"] }
+                                  : { x: "-50%" }
+                              }
+                              transition={
+                                showBrowserWindow && browserInView
+                                  ? {
+                                      duration: 48,
+                                      ease: "linear",
+                                      repeat: Infinity,
+                                    }
+                                  : { duration: 0 }
+                              }
+                            >
+                              {[1, 2].map((set) => (
+                                <div
+                                  key={set}
+                                  className="flex gap-3 sm:gap-4 pr-3 sm:pr-4 shrink-0"
+                                >
+                                  {row2.map((tech) => (
+                                    <motion.div
+                                      key={`${tech.name}-${set}`}
+                                      whileHover={{ y: -5, scale: 1.02 }}
+                                      whileTap={{ y: -2, scale: 0.99 }}
+                                      transition={smoothSpring}
+                                      className="flex items-center gap-2.5 sm:gap-4 px-4 sm:px-6 py-2.5 sm:py-3.5 bg-card/80 backdrop-blur-sm border border-border/80 rounded-2xl shadow-sm shrink-0"
+                                    >
+                                      <span className="flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
+                                        <tech.icon
+                                          size="100%"
+                                          className={`h-full w-full ${tech.color}`}
+                                        />
+                                      </span>
 
-                        {/* Row 2 */}
-                        <div className="relative w-full max-w-full overflow-x-hidden overflow-y-visible py-2">
-                          <motion.div
-                            className="flex w-max will-change-transform"
-                            animate={
-                              showBrowserWindow && browserInView
-                                ? { x: ["-50%", "0%"] }
-                                : { x: "-50%" }
-                            }
-                            transition={
-                              showBrowserWindow && browserInView
-                                ? { duration: 48, ease: "linear", repeat: Infinity }
-                                : { duration: 0 }
-                            }
-                          >
-                            {[1, 2].map((set) => (
-                              <div
-                                key={set}
-                                className="flex gap-3 sm:gap-4 pr-3 sm:pr-4 shrink-0"
-                              >
-                                {row2.map((tech) => (
-                                  <motion.div
-                                    key={`${tech.name}-${set}`}
-                                    whileHover={{ y: -5, scale: 1.02 }}
-                                    whileTap={{ y: -2, scale: 0.99 }}
-                                    transition={smoothSpring}
-                                    className="flex items-center gap-2.5 sm:gap-4 px-4 sm:px-6 py-2.5 sm:py-3.5 bg-card/80 backdrop-blur-sm border border-border/80 rounded-2xl shadow-sm shrink-0"
-                                  >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
-                                      <tech.icon
-                                        size="100%"
-                                        className={`h-full w-full ${tech.color}`}
-                                      />
-                                    </span>
-
-                                    <span className="text-sm sm:text-lg font-medium text-foreground whitespace-nowrap">
-                                      {tech.name}
-                                    </span>
-                                  </motion.div>
-                                ))}
-                              </div>
-                            ))}
-                          </motion.div>
+                                      <span className="text-sm sm:text-lg font-medium text-foreground whitespace-nowrap">
+                                        {tech.name}
+                                      </span>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              ))}
+                            </motion.div>
+                          </div>
                         </div>
                       </div>
-                    </div>
                     </WindowFrame>
                   </motion.div>
                 </div>

@@ -12,9 +12,7 @@ export function Logo({ className = "" }: { className?: string }) {
     >
       <span className="inline-flex items-center">
         <span>Kyle</span>
-        <span className="text-[#3f4154] dark:text-muted-foreground">
-          _
-        </span>
+        <span className="text-[#3f4154] dark:text-muted-foreground">_</span>
         <span>Kolstad</span>
       </span>
       <TypingCommand

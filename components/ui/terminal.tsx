@@ -356,7 +356,10 @@ function StackLikeOutputText({ text }: { text: string }) {
       {parts.map((part, i) => {
         if (/^,\s*$/.test(part)) {
           return (
-            <span key={i} className="text-muted-foreground dark:text-neutral-500">
+            <span
+              key={i}
+              className="text-muted-foreground dark:text-neutral-500"
+            >
               {part}
             </span>
           );
@@ -458,7 +461,8 @@ export function Terminal({
     return text
       .split("\n")
       .reduce(
-        (rows, segment) => rows + Math.max(1, Math.ceil(segment.length / charsPerRow)),
+        (rows, segment) =>
+          rows + Math.max(1, Math.ceil(segment.length / charsPerRow)),
         0,
       );
   };
@@ -471,12 +475,11 @@ export function Terminal({
   const outputRows = Object.values(outputs)
     .flat()
     .reduce((sum, line) => sum + estimateWrappedRows(line), 0);
-  const tailPromptRows = showPromptOnComplete ? estimateWrappedRows(promptText) : 0;
+  const tailPromptRows = showPromptOnComplete
+    ? estimateWrappedRows(promptText)
+    : 0;
 
-  const estimatedRows = Math.max(
-    3,
-    commandRows + outputRows + tailPromptRows,
-  );
+  const estimatedRows = Math.max(3, commandRows + outputRows + tailPromptRows);
   // Account for font line box + terminal content vertical padding so first line doesn't clip.
   const estimatedContentHeightPx = Math.round(estimatedRows * 24 + 40);
   const reservedContentStyle = reserveFinalHeight
@@ -508,7 +511,14 @@ export function Terminal({
     if (waitForEntrance && !entranceDone) return;
     if (!waitForEntrance && !entranceStarted) return;
     return waitWithMotion(initialDelay, () => setPhase("typing"));
-  }, [inView, entranceStarted, entranceDone, waitForEntrance, phase, initialDelay]);
+  }, [
+    inView,
+    entranceStarted,
+    entranceDone,
+    waitForEntrance,
+    phase,
+    initialDelay,
+  ]);
 
   useEffect(() => {
     if (phase !== "typing") return;
@@ -593,12 +603,12 @@ export function Terminal({
 
   const prompt = (
     <span className="text-muted-foreground dark:text-neutral-500">
-      <span className="text-[var(--accent-indigo)]">
-        {username}
-      </span>
+      <span className="text-[var(--accent-indigo)]">{username}</span>
       <span className="text-[var(--accent-indigo)]">:</span>
       <span className="text-[var(--accent-indigo)]">~</span>
-      <span className="text-muted-foreground dark:text-neutral-500">$</span>{" "}
+      <span className="text-muted-foreground dark:text-neutral-500">
+        $
+      </span>{" "}
     </span>
   );
 
@@ -637,48 +647,70 @@ export function Terminal({
         )}
         contentStyle={reservedContentStyle}
       >
-          {lines.map((line, i) => (
-            <div
-              key={i}
-              className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]"
-            >
-              {line.type === "command" ? (
-                <span>
-                  {prompt}
-                  <SyntaxHighlightedText text={line.content} />
-                </span>
-              ) : (
-                <span className="text-muted-foreground dark:text-neutral-400">
-                  <FormattedOutputText text={line.content} />
-                </span>
-              )}
-            </div>
-          ))}
+        {lines.map((line, i) => (
+          <div
+            key={i}
+            className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]"
+          >
+            {line.type === "command" ? (
+              <span>
+                {prompt}
+                <SyntaxHighlightedText text={line.content} />
+              </span>
+            ) : (
+              <span className="text-muted-foreground dark:text-neutral-400">
+                <FormattedOutputText text={line.content} />
+              </span>
+            )}
+          </div>
+        ))}
 
-          {phase === "typing" && (
-            <div className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
-              {prompt}
-              <SyntaxHighlightedText text={currentText} />
-              <motion.span
-                className="ml-0.5 inline-block h-4 w-2 bg-muted-foreground align-middle dark:bg-neutral-300"
-                animate={isVisibleNow ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }}
-                transition={isVisibleNow ? { duration: 1.06, repeat: Infinity, ease: "linear", times: [0, 0.48, 0.49, 1] } : undefined}
-              />
-            </div>
-          )}
+        {phase === "typing" && (
+          <div className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+            {prompt}
+            <SyntaxHighlightedText text={currentText} />
+            <motion.span
+              className="ml-0.5 inline-block h-4 w-2 bg-muted-foreground align-middle dark:bg-neutral-300"
+              animate={
+                isVisibleNow ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }
+              }
+              transition={
+                isVisibleNow
+                  ? {
+                      duration: 1.06,
+                      repeat: Infinity,
+                      ease: "linear",
+                      times: [0, 0.48, 0.49, 1],
+                    }
+                  : undefined
+              }
+            />
+          </div>
+        )}
 
-          {(phase === "done" ||
-            phase === "pausing" ||
-            phase === "outputting") && (
-            <div className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
-              {phase !== "done" || showPromptOnComplete ? prompt : null}
-              <motion.span
-                className="inline-block h-4 w-2 bg-muted-foreground align-middle dark:bg-neutral-300"
-                animate={isVisibleNow ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }}
-                transition={isVisibleNow ? { duration: 1.06, repeat: Infinity, ease: "linear", times: [0, 0.48, 0.49, 1] } : undefined}
-              />
-            </div>
-          )}
+        {(phase === "done" ||
+          phase === "pausing" ||
+          phase === "outputting") && (
+          <div className="leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+            {phase !== "done" || showPromptOnComplete ? prompt : null}
+            <motion.span
+              className="inline-block h-4 w-2 bg-muted-foreground align-middle dark:bg-neutral-300"
+              animate={
+                isVisibleNow ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }
+              }
+              transition={
+                isVisibleNow
+                  ? {
+                      duration: 1.06,
+                      repeat: Infinity,
+                      ease: "linear",
+                      times: [0, 0.48, 0.49, 1],
+                    }
+                  : undefined
+              }
+            />
+          </div>
+        )}
       </WindowFrame>
     </motion.div>
   );

@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Network,
   Scale,
@@ -147,31 +143,50 @@ function Diagram({
 
 type PulseTiming = { duration: number; windows: [number, number][] };
 
-function SinglePulse({ timing, children }: { timing: PulseTiming; children: import("react").ReactNode }) {
+function SinglePulse({
+  timing,
+  children,
+}: {
+  timing: PulseTiming;
+  children: import("react").ReactNode;
+}) {
   const reducedMotion = useReducedMotion();
   if (reducedMotion) return null;
-  const points = new Map<number, number>([[0, 0], [1, 0]]);
+  const points = new Map<number, number>([
+    [0, 0],
+    [1, 0],
+  ]);
   for (const [start, end] of timing.windows) {
     [0, 1, 0].forEach((value, index) => {
-      const t = start + (end - start) * index / 2;
+      const t = start + ((end - start) * index) / 2;
       const wrapped = ((t % 1) + 1) % 1;
       points.set(wrapped, value);
     });
     // Interpolate across the cycle boundary for a wrapping node.
     if (start < 0 || end > 1) {
       const boundary = start < 0 ? 0 : 1;
-      const phase = (boundary - start) / (end - start) * 2;
+      const phase = ((boundary - start) / (end - start)) * 2;
       const values = [0, 1, 0];
       const i = Math.min(1, Math.floor(phase));
       const value = values[i] + (values[i + 1] - values[i]) * (phase - i);
-      points.set(0, value); points.set(1, value);
+      points.set(0, value);
+      points.set(1, value);
     }
   }
   const entries = [...points.entries()].sort((a, b) => a[0] - b[0]);
-  return <g opacity={0} pointerEvents="none" aria-hidden="true">
-    <animate attributeName="opacity" values={entries.map(e => e[1]).join(";")} keyTimes={entries.map(e => e[0]).join(";")} dur={`${timing.duration}s`} repeatCount="indefinite" calcMode="linear" />
-    {children}
-  </g>;
+  return (
+    <g opacity={0} pointerEvents="none" aria-hidden="true">
+      <animate
+        attributeName="opacity"
+        values={entries.map((e) => e[1]).join(";")}
+        keyTimes={entries.map((e) => e[0]).join(";")}
+        dur={`${timing.duration}s`}
+        repeatCount="indefinite"
+        calcMode="linear"
+      />
+      {children}
+    </g>
+  );
 }
 
 function DiagramNode({
@@ -224,10 +239,31 @@ function DiagramNode({
         strokeWidth={1}
       />
 
-      {pulse && <SinglePulse timing={pulse}>
-        <rect x={x-2} y={y-2} width={width+4} height={height+4} rx={10} fill="none" stroke={accent} strokeWidth={5} strokeOpacity={0.16} />
-        <rect x={x} y={y} width={width} height={height} rx={8} fill="none" stroke={accent} strokeWidth={1.8} />
-      </SinglePulse>}
+      {pulse && (
+        <SinglePulse timing={pulse}>
+          <rect
+            x={x - 2}
+            y={y - 2}
+            width={width + 4}
+            height={height + 4}
+            rx={10}
+            fill="none"
+            stroke={accent}
+            strokeWidth={5}
+            strokeOpacity={0.16}
+          />
+          <rect
+            x={x}
+            y={y}
+            width={width}
+            height={height}
+            rx={8}
+            fill="none"
+            stroke={accent}
+            strokeWidth={1.8}
+          />
+        </SinglePulse>
+      )}
       <text
         x={x + width / 2}
         y={y + height / 2}
@@ -445,9 +481,7 @@ function ArchitectureVisualization() {
     "M106 200 V224 Q106 240 90 240 H22 Q10 240 10 228 V76 Q10 64 22 64 H40";
 
   return (
-    <Diagram
-      label="Requirements lead to evaluation, design, and implementation, with feedback informing future requirements."
-    >
+    <Diagram label="Requirements lead to evaluation, design, and implementation, with feedback informing future requirements.">
       {/* Connections */}
 
       <Connection d={firstConnection} />
@@ -456,11 +490,7 @@ function ArchitectureVisualization() {
 
       <Connection d={thirdConnection} />
 
-      <Connection
-        d={feedbackConnection}
-        color={GREEN}
-        dashed
-      />
+      <Connection d={feedbackConnection} color={GREEN} dashed />
 
       {/* Continuous Architecture Flow */}
 
@@ -475,23 +505,11 @@ function ArchitectureVisualization() {
 
       <Arrow x={224} y={64} />
 
-      <Arrow
-        x={294}
-        y={148}
-        direction="down"
-      />
+      <Arrow x={294} y={148} direction="down" />
 
-      <Arrow
-        x={176}
-        y={176}
-        direction="left"
-      />
+      <Arrow x={176} y={176} direction="left" />
 
-      <Arrow
-        x={36}
-        y={64}
-        color={GREEN}
-      />
+      <Arrow x={36} y={64} color={GREEN} />
 
       {/* Architecture Stages */}
 
@@ -500,7 +518,8 @@ function ArchitectureVisualization() {
         y={40}
         width={132}
         height={48}
-        label="Understand" pulse={{duration:16, windows:[[0.854132,1]]}}
+        label="Understand"
+        pulse={{ duration: 16, windows: [[0.854132, 1]] }}
       />
 
       <DiagramNode
@@ -508,7 +527,8 @@ function ArchitectureVisualization() {
         y={40}
         width={132}
         height={48}
-        label="Evaluate" pulse={{duration:16, windows:[[0.061883,0.161338]]}}
+        label="Evaluate"
+        pulse={{ duration: 16, windows: [[0.061883, 0.161338]] }}
         delay={0.1}
       />
 
@@ -517,7 +537,8 @@ function ArchitectureVisualization() {
         y={152}
         width={132}
         height={48}
-        label="Design" pulse={{duration:16, windows:[[0.232062,0.331517]]}}
+        label="Design"
+        pulse={{ duration: 16, windows: [[0.232062, 0.331517]] }}
         active
         delay={0.2}
       />
@@ -527,7 +548,8 @@ function ArchitectureVisualization() {
         y={152}
         width={132}
         height={48}
-        label="Implement" pulse={{duration:16, windows:[[0.393401,0.492856]]}}
+        label="Implement"
+        pulse={{ duration: 16, windows: [[0.393401, 0.492856]] }}
         delay={0.3}
       />
 
@@ -563,16 +585,12 @@ function ArchitectureVisualization() {
 function TradeoffsVisualization() {
   const reducedMotion = useReducedMotion();
 
-  const valueCurve =
-    "M42 224 C90 120 125 77 190 56 S290 35 366 32";
+  const valueCurve = "M42 224 C90 120 125 77 190 56 S290 35 366 32";
 
-  const complexityCurve =
-    "M42 224 C140 221 205 190 254 137 S328 56 366 18";
+  const complexityCurve = "M42 224 C140 221 205 190 254 137 S328 56 366 18";
 
   return (
-    <Diagram
-      label="Conceptual graph showing diminishing returns in value as engineering complexity increases."
-    >
+    <Diagram label="Conceptual graph showing diminishing returns in value as engineering complexity increases.">
       {/* Chart Grid */}
 
       {[64, 104, 144, 184].map((y) => (
@@ -617,16 +635,9 @@ function TradeoffsVisualization() {
 
       {/* Value and Complexity Curves */}
 
-      <AnimatedCurve
-        d={valueCurve}
-        color={GREEN}
-      />
+      <AnimatedCurve d={valueCurve} color={GREEN} />
 
-      <AnimatedCurve
-        d={complexityCurve}
-        color={INDIGO}
-        delay={0.2}
-      />
+      <AnimatedCurve d={complexityCurve} color={INDIGO} delay={0.2} />
 
       {/* Design Target */}
 
@@ -648,23 +659,19 @@ function TradeoffsVisualization() {
           opacity={0.7}
         />
 
-        <SinglePulse timing={{duration:6, windows:[[0.35,0.75]]}}>
-          <circle cx={194} cy={55} r={13} fill="none" stroke={GREEN} strokeWidth={2} />
+        <SinglePulse timing={{ duration: 6, windows: [[0.35, 0.75]] }}>
+          <circle
+            cx={194}
+            cy={55}
+            r={13}
+            fill="none"
+            stroke={GREEN}
+            strokeWidth={2}
+          />
         </SinglePulse>
-        <circle
-          cx={194}
-          cy={55}
-          r={10}
-          fill={GREEN}
-          opacity={0.12}
-        />
+        <circle cx={194} cy={55} r={10} fill={GREEN} opacity={0.12} />
 
-        <circle
-          cx={194}
-          cy={55}
-          r={4}
-          fill={GREEN}
-        />
+        <circle cx={194} cy={55} r={4} fill={GREEN} />
 
         <rect
           x={137}
@@ -690,27 +697,15 @@ function TradeoffsVisualization() {
 
       {/* Curve Labels */}
 
-      <text
-        x={275}
-        y={58}
-        fill={GREEN}
-        fontSize={12}
-      >
+      <text x={275} y={58} fill={GREEN} fontSize={12}>
         Value
       </text>
 
-      <text
-        x={281}
-        y={151}
-        fill={INDIGO}
-        fontSize={12}
-      >
+      <text x={281} y={151} fill={INDIGO} fontSize={12}>
         Complexity
       </text>
 
-      <DiagramCaption y={252}>
-        Engineering investment
-      </DiagramCaption>
+      <DiagramCaption y={252}>Engineering investment</DiagramCaption>
 
       <text
         transform="translate(16 124) rotate(-90)"
@@ -756,7 +751,26 @@ function ClarityVisualization() {
         style={{ position: "relative" }}
         className="overflow-hidden rounded-xl border border-border bg-background/60"
       >
-        {!reducedMotion && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl" style={{border: "1.5px solid var(--accent-indigo)", boxShadow: "inset 0 0 12px color-mix(in srgb, var(--accent-indigo) 15%, transparent)"}} initial={{opacity:0}} animate={{opacity:[0,1,0,0]}} transition={{duration:6, times:[0,0.16,0.32,1], delay:0, repeat:Infinity, ease:"linear"}} />}
+        {!reducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl"
+            style={{
+              border: "1.5px solid var(--accent-indigo)",
+              boxShadow:
+                "inset 0 0 12px color-mix(in srgb, var(--accent-indigo) 15%, transparent)",
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0, 0] }}
+            transition={{
+              duration: 6,
+              times: [0, 0.16, 0.32, 1],
+              delay: 0,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        )}
 
         <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
           <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" />
@@ -768,9 +782,7 @@ function ClarityVisualization() {
 
         <div className="px-4 py-4 font-mono text-[11px] leading-7 sm:text-xs xl:text-sm">
           <div className="break-words">
-            <span className="text-[var(--accent-indigo)]">
-              if
-            </span>
+            <span className="text-[var(--accent-indigo)]">if</span>
 
             <span className="text-foreground">
               {" (user.active && !user.locked) {"}
@@ -781,9 +793,7 @@ function ClarityVisualization() {
             {"grantAccess();"}
           </div>
 
-          <div className="text-foreground">
-            {"}"}
-          </div>
+          <div className="text-foreground">{"}"}</div>
         </div>
       </motion.div>
 
@@ -829,7 +839,26 @@ function ClarityVisualization() {
         style={{ position: "relative" }}
         className="overflow-hidden rounded-xl border border-[var(--accent-green)]/30 bg-[var(--accent-green)]/[0.025]"
       >
-        {!reducedMotion && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl" style={{border: "1.5px solid var(--accent-green)", boxShadow: "inset 0 0 12px color-mix(in srgb, var(--accent-green) 15%, transparent)"}} initial={{opacity:0}} animate={{opacity:[0,1,0,0]}} transition={{duration:6, times:[0,0.16,0.32,1], delay:3, repeat:Infinity, ease:"linear"}} />}
+        {!reducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl"
+            style={{
+              border: "1.5px solid var(--accent-green)",
+              boxShadow:
+                "inset 0 0 12px color-mix(in srgb, var(--accent-green) 15%, transparent)",
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0, 0] }}
+            transition={{
+              duration: 6,
+              times: [0, 0.16, 0.32, 1],
+              delay: 3,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        )}
 
         <div className="flex items-center gap-2 border-b border-[var(--accent-green)]/15 px-4 py-2.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]" />
@@ -841,13 +870,9 @@ function ClarityVisualization() {
 
         <div className="px-4 py-4 font-mono text-[11px] leading-7 sm:text-xs xl:text-sm">
           <div className="break-words">
-            <span className="text-[var(--accent-indigo)]">
-              const
-            </span>
+            <span className="text-[var(--accent-indigo)]">const</span>
 
-            <span className="text-foreground">
-              {" canAccess ="}
-            </span>
+            <span className="text-foreground">{" canAccess ="}</span>
           </div>
 
           <div className="break-words pl-4 text-foreground">
@@ -857,22 +882,16 @@ function ClarityVisualization() {
           <div className="h-3" />
 
           <div>
-            <span className="text-[var(--accent-indigo)]">
-              if
-            </span>
+            <span className="text-[var(--accent-indigo)]">if</span>
 
-            <span className="text-foreground">
-              {" (canAccess) {"}
-            </span>
+            <span className="text-foreground">{" (canAccess) {"}</span>
           </div>
 
           <div className="pl-4 text-[var(--accent-green)]">
             {"grantAccess();"}
           </div>
 
-          <div className="text-foreground">
-            {"}"}
-          </div>
+          <div className="text-foreground">{"}"}</div>
         </div>
       </motion.div>
     </div>
@@ -886,16 +905,12 @@ function ClarityVisualization() {
 function AutomationVisualization() {
   const reducedMotion = useReducedMotion();
 
-  const manualEffort =
-    "M42 224 L366 30";
+  const manualEffort = "M42 224 L366 30";
 
-  const automatedEffort =
-    "M42 224 L42 174 L366 120";
+  const automatedEffort = "M42 224 L42 174 L366 120";
 
   return (
-    <Diagram
-      label="Conceptual comparison of cumulative manual effort and automated effort, illustrating initial automation investment and long-term savings."
-    >
+    <Diagram label="Conceptual comparison of cumulative manual effort and automated effort, illustrating initial automation investment and long-term savings.">
       {/* Chart Grid */}
 
       {[64, 104, 144, 184].map((y) => (
@@ -936,19 +951,11 @@ function AutomationVisualization() {
 
       {/* Manual Effort */}
 
-      <AnimatedCurve
-        d={manualEffort}
-        color={MUTED}
-        dashed
-      />
+      <AnimatedCurve d={manualEffort} color={MUTED} dashed />
 
       {/* Automated Effort */}
 
-      <AnimatedCurve
-        d={automatedEffort}
-        color={GREEN}
-        delay={0.2}
-      />
+      <AnimatedCurve d={automatedEffort} color={GREEN} delay={0.2} />
 
       {/* Break-even Point */}
 
@@ -970,23 +977,19 @@ function AutomationVisualization() {
           opacity={0.7}
         />
 
-        <SinglePulse timing={{duration:6, windows:[[0.35,0.75]]}}>
-          <circle cx={158} cy={154.5} r={13} fill="none" stroke={INDIGO} strokeWidth={2} />
+        <SinglePulse timing={{ duration: 6, windows: [[0.35, 0.75]] }}>
+          <circle
+            cx={158}
+            cy={154.5}
+            r={13}
+            fill="none"
+            stroke={INDIGO}
+            strokeWidth={2}
+          />
         </SinglePulse>
-        <circle
-          cx={158}
-          cy={154.5}
-          r={9}
-          fill={INDIGO}
-          opacity={0.15}
-        />
+        <circle cx={158} cy={154.5} r={9} fill={INDIGO} opacity={0.15} />
 
-        <circle
-          cx={158}
-          cy={154.5}
-          r={4}
-          fill={INDIGO}
-        />
+        <circle cx={158} cy={154.5} r={4} fill={INDIGO} />
 
         <text
           x={158}
@@ -1002,46 +1005,23 @@ function AutomationVisualization() {
 
       {/* Chart Labels */}
 
-      <text
-        x={245}
-        y={57}
-        fill={MUTED}
-        fontSize={12}
-      >
+      <text x={245} y={57} fill={MUTED} fontSize={12}>
         Manual effort
       </text>
 
-      <text
-        x={236}
-        y={151}
-        fill={GREEN}
-        fontSize={12}
-      >
+      <text x={236} y={151} fill={GREEN} fontSize={12}>
         Automated effort
       </text>
 
-      <text
-        x={280}
-        y={106}
-        textAnchor="middle"
-        fill={GREEN}
-        fontSize={11}
-      >
+      <text x={280} y={106} textAnchor="middle" fill={GREEN} fontSize={11}>
         Time recovered
       </text>
 
-      <text
-        x={52}
-        y={164}
-        fill={MUTED}
-        fontSize={10}
-      >
+      <text x={52} y={164} fill={MUTED} fontSize={10}>
         Setup cost
       </text>
 
-      <DiagramCaption y={267}>
-        Repeated executions
-      </DiagramCaption>
+      <DiagramCaption y={267}>Repeated executions</DiagramCaption>
 
       <text
         transform="translate(16 124) rotate(-90)"
@@ -1076,7 +1056,10 @@ function OwnershipVisualization() {
     const next = lifecycleStages[(index + 1) % lifecycleStages.length];
     const dx = next.x - stage.x;
     const dy = next.y - stage.y;
-    const edge = Math.min(43 / Math.max(Math.abs(dx), 0.001), 19 / Math.max(Math.abs(dy), 0.001));
+    const edge = Math.min(
+      43 / Math.max(Math.abs(dx), 0.001),
+      19 / Math.max(Math.abs(dy), 0.001),
+    );
     const length = Math.hypot(dx, dy);
     const inset = edge + 5 / length;
     return {
@@ -1084,7 +1067,7 @@ function OwnershipVisualization() {
       y1: stage.y + dy * inset,
       x2: next.x - dx * inset,
       y2: next.y - dy * inset,
-      angle: Math.atan2(dy, dx) * 180 / Math.PI,
+      angle: (Math.atan2(dy, dx) * 180) / Math.PI,
     };
   });
 
@@ -1100,7 +1083,10 @@ function OwnershipVisualization() {
   connections.forEach((edge, index) => {
     const stage = lifecycleStages[index];
     const start = Math.hypot(edge.x1 - stage.x, edge.y1 - stage.y);
-    times.push((traveled + start) / total, (traveled + lengths[index] - start) / total);
+    times.push(
+      (traveled + start) / total,
+      (traveled + lengths[index] - start) / total,
+    );
     visibility.push("1", "0");
     traveled += lengths[index];
   });
@@ -1114,23 +1100,90 @@ function OwnershipVisualization() {
           key={index}
           initial={{ opacity: reducedMotion ? 1 : 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : index * 0.08 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.45,
+            delay: reducedMotion ? 0 : index * 0.08,
+          }}
         >
-          <path d={`M${edge.x1} ${edge.y1} L${edge.x2} ${edge.y2}`} fill="none" stroke={INDIGO} strokeWidth={1.5} strokeOpacity={0.65} />
-          <path d="M-5 -4 L0 0 L-5 4" transform={`translate(${edge.x2} ${edge.y2}) rotate(${edge.angle})`} fill="none" stroke={INDIGO} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d={`M${edge.x1} ${edge.y1} L${edge.x2} ${edge.y2}`}
+            fill="none"
+            stroke={INDIGO}
+            strokeWidth={1.5}
+            strokeOpacity={0.65}
+          />
+          <path
+            d="M-5 -4 L0 0 L-5 4"
+            transform={`translate(${edge.x2} ${edge.y2}) rotate(${edge.angle})`}
+            fill="none"
+            stroke={INDIGO}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </motion.g>
       ))}
-      <ProcessSignal d={lifecyclePath} duration={15} discrete keyTimes={times.join(";")} opacityValues={visibility.join(";")} />
-      <circle cx={200} cy={140} r={49} fill={INDIGO} fillOpacity={0.035} stroke={INDIGO} strokeOpacity={0.13} />
-      <text x={200} y={136} textAnchor="middle" fill={FOREGROUND} fontSize={13} fontWeight={600}>Continuous</text>
-      <text x={200} y={153} textAnchor="middle" fill={INDIGO} fontSize={13}>ownership</text>
+      <ProcessSignal
+        d={lifecyclePath}
+        duration={15}
+        discrete
+        keyTimes={times.join(";")}
+        opacityValues={visibility.join(";")}
+      />
+      <circle
+        cx={200}
+        cy={140}
+        r={49}
+        fill={INDIGO}
+        fillOpacity={0.035}
+        stroke={INDIGO}
+        strokeOpacity={0.13}
+      />
+      <text
+        x={200}
+        y={136}
+        textAnchor="middle"
+        fill={FOREGROUND}
+        fontSize={13}
+        fontWeight={600}
+      >
+        Continuous
+      </text>
+      <text x={200} y={153} textAnchor="middle" fill={INDIGO} fontSize={13}>
+        ownership
+      </text>
       {lifecycleStages.map((stage, index) => {
         // Use the same distance-based timing as the traveling signal.
-        const center = lengths.slice(0, index).reduce((sum, length) => sum + length, 0) / total;
-        const previous = (index + lifecycleStages.length - 1) % lifecycleStages.length;
-        const incoming = Math.hypot(connections[previous].x2 - stage.x, connections[previous].y2 - stage.y) / total;
-        const outgoing = Math.hypot(connections[index].x1 - stage.x, connections[index].y1 - stage.y) / total;
-        return <DiagramNode key={stage.label} x={stage.x - 43} y={stage.y - 19} width={86} height={38} label={stage.label} delay={index * 0.08} pulse={{duration:15, windows:[[center-incoming,center+outgoing]]}} />;
+        const center =
+          lengths.slice(0, index).reduce((sum, length) => sum + length, 0) /
+          total;
+        const previous =
+          (index + lifecycleStages.length - 1) % lifecycleStages.length;
+        const incoming =
+          Math.hypot(
+            connections[previous].x2 - stage.x,
+            connections[previous].y2 - stage.y,
+          ) / total;
+        const outgoing =
+          Math.hypot(
+            connections[index].x1 - stage.x,
+            connections[index].y1 - stage.y,
+          ) / total;
+        return (
+          <DiagramNode
+            key={stage.label}
+            x={stage.x - 43}
+            y={stage.y - 19}
+            width={86}
+            height={38}
+            label={stage.label}
+            delay={index * 0.08}
+            pulse={{
+              duration: 15,
+              windows: [[center - incoming, center + outgoing]],
+            }}
+          />
+        );
       })}
     </Diagram>
   );
@@ -1180,8 +1233,7 @@ function EvidenceVisualization() {
   const unsupportedPath =
     "M200 192 V208 Q200 216 208 216 H294 Q302 216 302 224 V232";
 
-  const feedbackPath =
-    "M366 251 H382 Q390 251 390 243 V38 Q390 30 382 30 H270";
+  const feedbackPath = "M366 251 H382 Q390 251 390 243 V38 Q390 30 382 30 H270";
 
   return (
     <Diagram
@@ -1196,20 +1248,13 @@ function EvidenceVisualization() {
 
       {/* Decision Branches */}
 
-      <Connection
-        d={supportedPath}
-        color={GREEN}
-      />
+      <Connection d={supportedPath} color={GREEN} />
 
       <Connection d={unsupportedPath} />
 
       {/* Feedback Loop */}
 
-      <Connection
-        d={feedbackPath}
-        dashed
-        opacity={0.4}
-      />
+      <Connection d={feedbackPath} dashed opacity={0.4} />
 
       {/* Continuous Evaluation Flow */}
 
@@ -1217,36 +1262,15 @@ function EvidenceVisualization() {
 
       {/* Direction Indicators */}
 
-      <Arrow
-        x={200}
-        y={74}
-        direction="down"
-      />
+      <Arrow x={200} y={74} direction="down" />
 
-      <Arrow
-        x={200}
-        y={144}
-        direction="down"
-      />
+      <Arrow x={200} y={144} direction="down" />
 
-      <Arrow
-        x={98}
-        y={228}
-        direction="down"
-        color={GREEN}
-      />
+      <Arrow x={98} y={228} direction="down" color={GREEN} />
 
-      <Arrow
-        x={302}
-        y={228}
-        direction="down"
-      />
+      <Arrow x={302} y={228} direction="down" />
 
-      <Arrow
-        x={274}
-        y={30}
-        direction="left"
-      />
+      <Arrow x={274} y={30} direction="left" />
 
       {/* Evaluation Stages */}
 
@@ -1254,14 +1278,22 @@ function EvidenceVisualization() {
         x={130}
         y={8}
         width={140}
-        label="Hypothesis" pulse={{duration:24, windows:[[0.56,0.64028731]]}}
+        label="Hypothesis"
+        pulse={{ duration: 24, windows: [[0.56, 0.64028731]] }}
       />
 
       <DiagramNode
         x={130}
         y={78}
         width={140}
-        label="Experiment" pulse={{duration:24, windows:[[0.02689660,0.05172424],[0.69201154,0.71683918]]}}
+        label="Experiment"
+        pulse={{
+          duration: 24,
+          windows: [
+            [0.0268966, 0.05172424],
+            [0.69201154, 0.71683918],
+          ],
+        }}
         delay={0.1}
       />
 
@@ -1269,7 +1301,14 @@ function EvidenceVisualization() {
         x={130}
         y={148}
         width={140}
-        label="Evaluate evidence" pulse={{duration:24, windows:[[0.07862084,0.10344848],[0.74373578,0.76856341]]}}
+        label="Evaluate evidence"
+        pulse={{
+          duration: 24,
+          windows: [
+            [0.07862084, 0.10344848],
+            [0.74373578, 0.76856341],
+          ],
+        }}
         active
         delay={0.2}
       />
@@ -1281,7 +1320,8 @@ function EvidenceVisualization() {
         y={232}
         width={128}
         height={38}
-        label="Inform decision" pulse={{duration:24, windows:[[0.90922396,0.99]]}}
+        label="Inform decision"
+        pulse={{ duration: 24, windows: [[0.90922396, 0.99]] }}
         success
         delay={0.3}
       />
@@ -1291,7 +1331,8 @@ function EvidenceVisualization() {
         y={232}
         width={128}
         height={38}
-        label="Revise hypothesis" pulse={{duration:24, windows:[[0.24410902,0.26893666]]}}
+        label="Revise hypothesis"
+        pulse={{ duration: 24, windows: [[0.24410902, 0.26893666]] }}
         delay={0.3}
       />
 
@@ -1310,11 +1351,7 @@ function EvidenceVisualization() {
  * Visualization Selection
  * -------------------------------------------------- */
 
-function PrincipleVisualization({
-  id,
-}: {
-  id: PrincipleId;
-}) {
+function PrincipleVisualization({ id }: { id: PrincipleId }) {
   switch (id) {
     case "architecture":
       return <ArchitectureVisualization />;
@@ -1340,11 +1377,7 @@ function PrincipleVisualization({
  * Principle Description
  * -------------------------------------------------- */
 
-function PrincipleDescription({
-  principle,
-}: {
-  principle: Principle;
-}) {
+function PrincipleDescription({ principle }: { principle: Principle }) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -1394,8 +1427,7 @@ function PrincipleDescription({
 export function EngineeringPhilosophySection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const [commandStarted, setCommandStarted] =
-    useState(false);
+  const [commandStarted, setCommandStarted] = useState(false);
 
   const reducedMotion = useReducedMotion();
 
@@ -1408,7 +1440,6 @@ export function EngineeringPhilosophySection() {
       className="relative isolate bg-transparent px-4 py-16 sm:px-6 sm:py-24 lg:py-28 xl:py-32"
     >
       <div className="mx-auto w-full min-w-0 max-w-7xl">
-
         {/* Section Introduction */}
 
         <motion.div
@@ -1423,10 +1454,7 @@ export function EngineeringPhilosophySection() {
             variants={stableLabelReveal}
             className="mb-3 flex min-w-0 items-center gap-2 font-mono text-xs text-[var(--accent-green)] sm:text-sm"
           >
-            <Terminal
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0"
-            />
+            <Terminal aria-hidden="true" className="h-4 w-4 shrink-0" />
 
             <span>$</span>
 
@@ -1462,9 +1490,8 @@ export function EngineeringPhilosophySection() {
             variants={stableCopyReveal}
             className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            I approach engineering as a discipline of
-            decision-making, balancing technical depth with
-            practical judgment to build the right solution
+            I approach engineering as a discipline of decision-making, balancing
+            technical depth with practical judgment to build the right solution
             rather than the most complex one.
           </motion.p>
         </motion.div>
@@ -1472,7 +1499,6 @@ export function EngineeringPhilosophySection() {
         {/* Interactive Content */}
 
         <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
-
           {/* Principle Selectors */}
 
           <motion.div
@@ -1522,7 +1548,7 @@ export function EngineeringPhilosophySection() {
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-indigo)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                         isActive
                           ? "border-[var(--accent-indigo)]/40 bg-[var(--accent-indigo)]/5"
-                          : "border-border/70 bg-card/40 hover:border-border hover:bg-card/80"
+                          : "border-border/70 bg-card/40 hover:border-border hover:bg-card/80",
                       )}
                     >
                       {isActive && (
@@ -1533,9 +1559,7 @@ export function EngineeringPhilosophySection() {
                               : "philosophy-active-indicator"
                           }
                           transition={
-                            reducedMotion
-                              ? { duration: 0 }
-                              : crispSpring
+                            reducedMotion ? { duration: 0 } : crispSpring
                           }
                           className="absolute inset-x-4 bottom-0 h-[2px] rounded-t-full bg-[var(--accent-indigo)] sm:inset-x-5"
                         />
@@ -1547,7 +1571,7 @@ export function EngineeringPhilosophySection() {
                           "h-5 w-5 shrink-0 transition-colors duration-300 sm:h-6 sm:w-6",
                           isActive
                             ? "text-[var(--accent-indigo)]"
-                            : "text-muted-foreground group-hover:text-[var(--accent-indigo)]"
+                            : "text-muted-foreground group-hover:text-[var(--accent-indigo)]",
                         )}
                       />
 
@@ -1556,7 +1580,7 @@ export function EngineeringPhilosophySection() {
                           "text-xs font-medium leading-snug transition-colors duration-300 sm:text-sm",
                           isActive
                             ? "text-foreground"
-                            : "text-muted-foreground group-hover:text-foreground"
+                            : "text-muted-foreground group-hover:text-foreground",
                         )}
                       >
                         {principle.label}
@@ -1584,14 +1608,10 @@ export function EngineeringPhilosophySection() {
               id="philosophy-panel"
               className="overflow-hidden rounded-xl border border-border bg-card sm:rounded-2xl"
             >
-
               {/* Window Header */}
 
               <div className="grid min-h-11 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-border bg-muted/30 px-3 py-3 sm:min-h-12 sm:px-5">
-                <div
-                  aria-hidden="true"
-                  className="flex items-center gap-1.5"
-                >
+                <div aria-hidden="true" className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-500/80 sm:h-3 sm:w-3" />
 
                   <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/80 sm:h-3 sm:w-3" />
@@ -1617,14 +1637,9 @@ export function EngineeringPhilosophySection() {
                   kyle@portfolio:~$
                 </span>
 
-                <span className="text-[var(--accent-green)]">
-                  explore
-                </span>
+                <span className="text-[var(--accent-green)]">explore</span>
 
-                <AnimatePresence
-                  mode="wait"
-                  initial={false}
-                >
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={activePrinciple.id}
                     initial={{ opacity: 0 }}
@@ -1643,14 +1658,10 @@ export function EngineeringPhilosophySection() {
               {/* Main Window Content */}
 
               <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-
                 {/* Description Panel */}
 
                 <div className="flex min-w-0 items-center border-b border-border/60 p-5 sm:p-8 lg:min-h-[400px] lg:border-b-0 lg:border-r lg:p-8 xl:min-h-[440px] xl:p-10">
-                  <AnimatePresence
-                    mode="wait"
-                    initial={false}
-                  >
+                  <AnimatePresence mode="wait" initial={false}>
                     <PrincipleDescription
                       key={activePrinciple.id}
                       principle={activePrinciple}
@@ -1661,7 +1672,6 @@ export function EngineeringPhilosophySection() {
                 {/* Visualization Panel */}
 
                 <div className="relative flex min-w-0 items-center justify-center overflow-hidden px-4 py-8 sm:p-8 lg:min-h-[400px] lg:p-6 xl:min-h-[440px] xl:p-10">
-
                   {/* Dot Grid */}
 
                   <div
@@ -1688,10 +1698,7 @@ export function EngineeringPhilosophySection() {
                   {/* Active Visualization */}
 
                   <div className="relative z-10 w-full min-w-0 max-w-xl">
-                    <AnimatePresence
-                      mode="wait"
-                      initial={false}
-                    >
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={activePrinciple.id}
                         initial={{ opacity: 0 }}
@@ -1703,9 +1710,7 @@ export function EngineeringPhilosophySection() {
                         }}
                         className="flex min-w-0 items-center justify-center"
                       >
-                        <PrincipleVisualization
-                          id={activePrinciple.id}
-                        />
+                        <PrincipleVisualization id={activePrinciple.id} />
                       </motion.div>
                     </AnimatePresence>
                   </div>
@@ -1715,11 +1720,7 @@ export function EngineeringPhilosophySection() {
 
             {/* Accessible Selection Announcement */}
 
-            <span
-              className="sr-only"
-              role="status"
-              aria-live="polite"
-            >
+            <span className="sr-only" role="status" aria-live="polite">
               {activePrinciple.title}
             </span>
           </motion.div>
@@ -1745,10 +1746,7 @@ export function EngineeringPhilosophySection() {
             variants={stableHeadingReveal}
             className="text-lg font-semibold leading-relaxed tracking-tight text-foreground sm:text-xl lg:text-2xl"
           >
-            <span className="inline-block">
-              Solve the problem.
-            </span>{" "}
-
+            <span className="inline-block">Solve the problem.</span>{" "}
             <span className="inline-block text-[var(--accent-indigo)]">
               Design for change.
             </span>
